@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nihat Türkan · Benimle koş</title>
   <meta name="description" content="Nihat Türkan'ın kişisel sitesi. Ne kadar hızlı gidersen o kadar az görürsün, yavaşlarsan daha fazlasını anlatır.">
+  <meta name="theme-color" content="#0d0d0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-pace="walk">
@@ -14,7 +18,7 @@
   <!-- ============ 1 · HEADER & NAVİGASYON ============ -->
   <header class="site-header">
     <a class="brand" href="#start" aria-label="Nihat Türkan, başa dön">
-      <span class="logo" aria-hidden="true">NT</span>
+      <span class="bib" aria-hidden="true"><small>NO.</small>NT</span>
       <span class="brand-name">Nihat Türkan</span>
     </a>
 
@@ -38,41 +42,86 @@
 
     <!-- ============ 2 · HERO = START ============ -->
     <section id="start" class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Start çizgisi</p>
-      <h1 id="hero-title">Benimle koş.</h1>
-      <p class="promise">Hızlı gidersen kısa anlatırım. <em>Yavaşlarsan daha fazlasını.</em></p>
-      <p id="returning" class="returning" hidden></p>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Start · KM 0</p>
+        <h1 id="hero-title" class="split" aria-label="Benimle koş.">Benimle koş.</h1>
+        <p class="promise">Hızlı gidersen kısa anlatırım. <em>Yavaşlarsan daha fazlasını.</em></p>
+        <p id="returning" class="returning" hidden></p>
 
-      <ol class="how">
-        <li><strong>Kaydır:</strong> kaydırma hızın senin temponu belirler. Koşucu aşağıdaki pistte seninle aynı tempoda koşar.</li>
-        <li><strong>Yavaşla:</strong> bir bölümde sakin kalırsan o bölümün <em>derin notu</em> açılır.</li>
-        <li><strong>Ya da seç:</strong> üstteki Yürü / Jog / Sprint düğmeleriyle temponu kendin belirle.</li>
-      </ol>
+        <ol class="how">
+          <li><span>01</span> <strong>Kaydır.</strong> Kaydırma hızın temponu belirler, koşucu seninle aynı tempoda koşar.</li>
+          <li><span>02</span> <strong>Yavaşla.</strong> Bir bölümde sakin kalırsan o bölümün <em>derin notu</em> açılır.</li>
+          <li><span>03</span> <strong>Ya da seç.</strong> Üstteki Yürü / Jog / Sprint düğmeleriyle temponu kendin belirle.</li>
+        </ol>
+      </div>
 
-      <p class="scroll-hint" aria-hidden="true">↓ koşmaya başla</p>
+      <!-- Stadyum sahnesi: pist, şeritler ve büyük koşucu (dekoratif) -->
+      <div class="stadium" aria-hidden="true">
+        <div class="floodlight fl-left"></div>
+        <div class="floodlight fl-right"></div>
+        <div class="track-plane">
+          <div class="lanes"></div>
+          <div class="lane-numbers"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        </div>
+        <div class="speed-lines"></div>
+        <div class="runner-wrap">
+          <svg class="big-runner" id="big-runner" viewBox="0 0 120 170">
+            <ellipse class="shadow" cx="58" cy="164" rx="30" ry="5"/>
+            <g class="body">
+              <!-- arka kol ve bacak (koyu) -->
+              <g class="limb back arm-back"><line x1="62" y1="42" x2="50" y2="62"/><g class="forearm"><line x1="50" y1="62" x2="64" y2="74"/></g></g>
+              <g class="limb back thigh-back"><line x1="56" y1="84" x2="56" y2="116"/><g class="shin"><line x1="56" y1="116" x2="56" y2="148"/><line class="foot" x1="56" y1="148" x2="68" y2="150"/></g></g>
+              <!-- gövde ve baş -->
+              <line class="torso" x1="64" y1="38" x2="56" y2="84"/>
+              <circle class="head" cx="68" cy="22" r="12"/>
+              <!-- ön kol ve bacak (açık) -->
+              <g class="limb thigh-front"><line x1="56" y1="84" x2="56" y2="116"/><g class="shin"><line x1="56" y1="116" x2="56" y2="148"/><line class="foot" x1="56" y1="148" x2="68" y2="150"/></g></g>
+              <g class="limb arm-front"><line x1="62" y1="42" x2="50" y2="62"/><g class="forearm"><line x1="50" y1="62" x2="64" y2="74"/></g></g>
+            </g>
+          </svg>
+          <div class="dust"></div>
+        </div>
+      </div>
+
+      <!-- Spor saati: tempo, mesafe, süre, not -->
+      <dl class="watch" aria-label="Koşu verilerin">
+        <div class="watch-cell watch-pace"><dt>Tempo</dt><dd><span id="w-pace-name">WALK</span></dd></div>
+        <div class="watch-cell"><dt>Pace</dt><dd><span id="w-pace">10:00</span><small>/km</small></dd></div>
+        <div class="watch-cell"><dt>Mesafe</dt><dd><span id="w-dist">0.00</span><small>km</small></dd></div>
+        <div class="watch-cell"><dt>Süre</dt><dd><span id="w-time">0:00</span></dd></div>
+      </dl>
     </section>
 
-    <!-- ============ 3 · ABOUT = 1. KM ============ -->
+    <!-- Kayan şerit: hızı tempoya göre değişir -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker">
+        <span>Dene</span><i>●</i><span>Yanıl</span><i>●</i><span>Bir sayıyı değiştir</span><i>●</i><span>Tekrar dene</span><i>●</i>
+        <span>Dene</span><i>●</i><span>Yanıl</span><i>●</i><span>Bir sayıyı değiştir</span><i>●</i><span>Tekrar dene</span><i>●</i>
+      </div>
+    </div>
+
+    <!-- ============ 3 · ABOUT = KM 1 ============ -->
     <section id="about" class="section" aria-labelledby="about-title">
-      <p class="eyebrow">1. km</p>
-      <h2 id="about-title">Ben Nihat.</h2>
+      <div class="km-mark" aria-hidden="true">KM 1</div>
+      <p class="eyebrow reveal">1. kilometre · About</p>
+      <h2 id="about-title" class="reveal">Ben Nihat.</h2>
 
       <!-- TASLAK: Bu paragrafları kendi cümlelerinle yeniden yaz. Rubrik About'un senin sesin olmasını istiyor. -->
       <div class="about-grid">
-        <div>
+        <div class="reveal">
           <p class="lead">Yeni medya öğrencisiyim ve koşuyorum. Bu dönem yaptığım etkileşimli işlerin neredeyse hepsi bir pistte geçiyor, çünkü tempo, nefes ve yorgunluk benim için en iyi bildiğim geri bildirim döngüsü.</p>
           <p>Bir sistemi kâğıtta mükemmel planlamak yerine hızlıca bir ilk sürüm yapıp deniyorum. Bozuluyor, neden bozulduğuna bakıyorum, bir sayıyı değiştirip tekrar deniyorum.</p>
         </div>
-        <dl class="facts">
+        <dl class="facts reveal">
           <div><dt>İlgi alanları</dt><dd>Koşu · etkileşimli medya · oyun mekanikleri</dd></div>
           <div><dt>Üretim yaklaşımı</dt><dd>Dene, yanıl, bir sayıyı değiştir, tekrar dene</dd></div>
           <div><dt>Sevdiğim girdi</dt><dd>Tempo: hızlı mı, yavaş mı, ne kadar süre?</dd></div>
         </dl>
       </div>
 
-      <aside class="deep" data-deep="about" aria-labelledby="deep-about-title">
+      <aside class="deep reveal" data-deep="about" aria-labelledby="deep-about-title">
         <div class="deep-head">
-          <h3 id="deep-about-title" class="deep-title">Derin not · Neden dene-yanıl?</h3>
+          <h3 id="deep-about-title" class="deep-title"><span class="split-tag">SPLIT</span> Neden dene-yanıl?</h3>
           <span class="deep-state" data-state-label>Yavaşla, açılsın</span>
         </div>
         <div class="deep-meter" aria-hidden="true"><span></span></div>
@@ -82,18 +131,22 @@
       </aside>
     </section>
 
-    <!-- ============ 4 · PORTFOLIO = PARKUR ============ -->
+    <!-- ============ 4 · PORTFOLIO = KM 2 ============ -->
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <p class="eyebrow">Parkur</p>
-      <h2 id="projects-title">Bu dönem koştuğum projeler</h2>
-      <p class="section-intro">Her kartın önünde yavaş tempoda biraz kalırsan arkasındaki notu, yani o projeyi nasıl dene-yanıl ile yaptığımı anlatırım.</p>
+      <div class="km-mark" aria-hidden="true">KM 2</div>
+      <p class="eyebrow reveal">2. kilometre · Projects</p>
+      <h2 id="projects-title" class="reveal">Bu dönem koştuğum projeler</h2>
+      <p class="section-intro reveal">Her kartın önünde yavaş tempoda biraz kalırsan arkasındaki notu, yani o projeyi nasıl dene-yanıl ile yaptığımı anlatırım.</p>
 
-      <button type="button" class="open-all" id="open-all">Tüm notları aç</button>
+      <button type="button" class="open-all reveal" id="open-all">Tüm notları aç</button>
 
       <div class="cards">
 
-        <article class="card" aria-labelledby="p-late">
-          <img src="assets/img/late-signal.png" alt="Late Signal ekran görüntüsü: engelli pist ve gecikmeli enerji çubuğu" width="1280" height="800" loading="lazy">
+        <article class="card reveal" aria-labelledby="p-late">
+          <div class="card-media">
+            <img src="assets/img/late-signal.png" alt="Late Signal ekran görüntüsü: engelli pist ve gecikmeli enerji çubuğu" width="1280" height="800" loading="lazy">
+            <span class="card-bib" aria-hidden="true">01</span>
+          </div>
           <div class="card-body">
             <p class="tag">Ödev 1 · Feedback × Temporality</p>
             <h3 id="p-late">Late Signal</h3>
@@ -102,7 +155,7 @@
           </div>
           <aside class="deep" data-deep="late-signal" aria-label="Late Signal derin notu">
             <div class="deep-head">
-              <h4 class="deep-title">Derin not</h4>
+              <h4 class="deep-title"><span class="split-tag">SPLIT</span> Derin not</h4>
               <span class="deep-state" data-state-label>Yavaşla, açılsın</span>
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
@@ -113,8 +166,11 @@
           </aside>
         </article>
 
-        <article class="card" aria-labelledby="p-rewind">
-          <img src="assets/img/rewind-runner.png" alt="Rewind Runner ekran görüntüsü: stadyumda engelli koşu ve zaman şeridi" width="1280" height="800" loading="lazy">
+        <article class="card reveal" aria-labelledby="p-rewind">
+          <div class="card-media">
+            <img src="assets/img/rewind-runner.png" alt="Rewind Runner ekran görüntüsü: stadyumda engelli koşu ve zaman şeridi" width="1280" height="800" loading="lazy">
+            <span class="card-bib" aria-hidden="true">02</span>
+          </div>
           <div class="card-body">
             <p class="tag">04 · Temporality</p>
             <h3 id="p-rewind">Rewind Runner</h3>
@@ -123,7 +179,7 @@
           </div>
           <aside class="deep" data-deep="rewind-runner" aria-label="Rewind Runner derin notu">
             <div class="deep-head">
-              <h4 class="deep-title">Derin not</h4>
+              <h4 class="deep-title"><span class="split-tag">SPLIT</span> Derin not</h4>
               <span class="deep-state" data-state-label>Yavaşla, açılsın</span>
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
@@ -134,8 +190,11 @@
           </aside>
         </article>
 
-        <article class="card" aria-labelledby="p-pace">
-          <img src="assets/img/pace-track.png" alt="Pace Track ekran görüntüsü: Sprint, Jog ve Walk parçalarına bölünmüş oval pist ve enerji çubuğu" width="1280" height="800" loading="lazy">
+        <article class="card reveal" aria-labelledby="p-pace">
+          <div class="card-media">
+            <img src="assets/img/pace-track.png" alt="Pace Track ekran görüntüsü: Sprint, Jog ve Walk parçalarına bölünmüş oval pist ve enerji çubuğu" width="1280" height="800" loading="lazy">
+            <span class="card-bib" aria-hidden="true">03</span>
+          </div>
           <div class="card-body">
             <p class="tag">03 · Feedback</p>
             <h3 id="p-pace">Pace Track</h3>
@@ -144,7 +203,7 @@
           </div>
           <aside class="deep" data-deep="pace-track" aria-label="Pace Track derin notu">
             <div class="deep-head">
-              <h4 class="deep-title">Derin not</h4>
+              <h4 class="deep-title"><span class="split-tag">SPLIT</span> Derin not</h4>
               <span class="deep-state" data-state-label>Yavaşla, açılsın</span>
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
@@ -155,8 +214,11 @@
           </aside>
         </article>
 
-        <article class="card" aria-labelledby="p-pazarlik">
-          <img src="assets/img/pazarlik-tezgahi.png" alt="Pazarlık Tezgâhı ekran görüntüsü: iskelede balıkçı tezgâhı, deniz ve martılar" width="1280" height="800" loading="lazy">
+        <article class="card reveal" aria-labelledby="p-pazarlik">
+          <div class="card-media">
+            <img src="assets/img/pazarlik-tezgahi.png" alt="Pazarlık Tezgâhı ekran görüntüsü: iskelede balıkçı tezgâhı, deniz ve martılar" width="1280" height="800" loading="lazy">
+            <span class="card-bib" aria-hidden="true">04</span>
+          </div>
           <div class="card-body">
             <p class="tag">02 · Reciprocity · Eye Field remix</p>
             <h3 id="p-pazarlik">Pazarlık Tezgâhı</h3>
@@ -165,7 +227,7 @@
           </div>
           <aside class="deep" data-deep="pazarlik" aria-label="Pazarlık Tezgâhı derin notu">
             <div class="deep-head">
-              <h4 class="deep-title">Derin not</h4>
+              <h4 class="deep-title"><span class="split-tag">SPLIT</span> Derin not</h4>
               <span class="deep-state" data-state-label>Yavaşla, açılsın</span>
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
@@ -181,26 +243,51 @@
 
     <!-- ============ 5 · CONTACT = FINISH ============ -->
     <section id="finish" class="section finish" aria-labelledby="finish-title">
-      <p class="eyebrow">Finish</p>
-      <h2 id="finish-title">Finiş çizgisi</h2>
-      <p id="finish-message" class="finish-message">Buraya kadar geldin. Nasıl koştuğuna göre sana bir şey söyleyeceğim.</p>
+      <div class="finish-tape" aria-hidden="true"><span class="tape-left"></span><span class="tape-right"></span></div>
+      <div class="confetti" aria-hidden="true"></div>
 
-      <!-- İletişim bilgileri etkileşimden bağımsız, her zaman görünür -->
-      <ul class="contact">
-        <li><span class="contact-label">E-posta</span> <a href="mailto:23040001006@stu.yasar.edu.tr">23040001006@stu.yasar.edu.tr</a></li>
-        <li><span class="contact-label">Instagram</span> <a href="https://instagram.com/nihat.turkan" rel="noopener">@nihat.turkan</a></li>
-        <li><span class="contact-label">GitHub</span> <a href="https://github.com/nihat-turkan" rel="noopener">github.com/nihat-turkan</a></li>
-      </ul>
+      <p class="eyebrow reveal">Finish</p>
+      <h2 id="finish-title" class="finish-title reveal">Finiş çizgisi</h2>
+      <p id="finish-message" class="finish-message reveal">Buraya kadar geldin. Nasıl koştuğuna göre sana bir şey söyleyeceğim.</p>
+
+      <div class="finish-grid">
+        <!-- Yarış sonucu kartı: bu ziyaretin özeti -->
+        <section class="result reveal" aria-labelledby="result-title">
+          <h3 id="result-title" class="result-title">Bugünkü koşumuz</h3>
+          <dl class="result-stats">
+            <div><dt>Süre</dt><dd id="r-time">0:00</dd></div>
+            <div><dt>Mesafe</dt><dd id="r-dist">0.00 km</dd></div>
+            <div><dt>Ort. pace</dt><dd id="r-pace">–</dd></div>
+            <div><dt>Notlar</dt><dd id="r-notes">0/5</dd></div>
+          </dl>
+          <p class="split-label">Tempo dağılımı</p>
+          <div class="pace-split" aria-hidden="true">
+            <span class="ps-walk" id="ps-walk"></span><span class="ps-jog" id="ps-jog"></span><span class="ps-sprint" id="ps-sprint"></span>
+          </div>
+          <p class="pace-split-text" id="pace-split-text">Walk 100% · Jog 0% · Sprint 0%</p>
+        </section>
+
+        <!-- İletişim bilgileri etkileşimden bağımsız, her zaman görünür -->
+        <section class="contact-box reveal" aria-labelledby="contact-title">
+          <h3 id="contact-title" class="result-title">Bana ulaş</h3>
+          <ul class="contact">
+            <li><span class="contact-label">E-posta</span> <a href="mailto:23040001006@stu.yasar.edu.tr">23040001006@stu.yasar.edu.tr</a></li>
+            <li><span class="contact-label">Instagram</span> <a href="https://instagram.com/nihat.turkan" rel="noopener">@nihat.turkan</a></li>
+            <li><span class="contact-label">GitHub</span> <a href="https://github.com/nihat-turkan" rel="noopener">github.com/nihat-turkan</a></li>
+          </ul>
+        </section>
+      </div>
     </section>
 
   </main>
 
   <!-- ============ 6 · FOOTER ============ -->
   <footer class="site-footer">
+    <p class="footer-big" aria-hidden="true">Tekrar koşalım.</p>
     <p>© 2026 Nihat Türkan · NMED 3203 Interactive Media Applications</p>
     <p class="credits">
-      Animasyon: <a href="https://gsap.com" rel="noopener">GSAP</a> ·
-      Yazı tipleri: Fraunces, DM Sans, IBM Plex Mono (SIL OFL) ·
+      Animasyon: <a href="https://gsap.com" rel="noopener">GSAP</a> + ScrollTrigger ·
+      Yazı tipleri: Anton, Fraunces, DM Sans, IBM Plex Mono (SIL OFL) ·
       Projeler NMED 3203 lab deneylerinden uyarlandı ·
       <a href="https://github.com/nihat-turkan/nihat-turkan.github.io" rel="noopener">Kaynak kod</a>
     </p>
@@ -211,8 +298,11 @@
   <div class="track-bar" aria-label="Tempo göstergesi">
     <div class="track" aria-hidden="true">
       <div class="track-line"></div>
+      <span class="km-tick" style="left:0%">START</span>
+      <span class="km-tick" style="left:33%">KM 1</span>
+      <span class="km-tick" style="left:58%">KM 2</span>
       <span class="finish-flag">FINISH</span>
-      <svg class="runner" id="runner" viewBox="0 0 40 48" width="34" height="40">
+      <svg class="runner" id="runner" viewBox="0 0 40 48" width="30" height="36">
         <circle cx="22" cy="6" r="5"/>
         <line class="torso" x1="21" y1="12" x2="18" y2="28"/>
         <line class="arm arm-front" x1="20" y1="16" x2="30" y2="22"/>
@@ -222,7 +312,7 @@
       </svg>
     </div>
     <div class="hud">
-      <span class="pace-label">Tempo: <strong id="pace-name">WALK</strong></span>
+      <span class="pace-chip">Tempo: <strong id="pace-name">WALK</strong></span>
       <span class="pace-meter" aria-hidden="true"><span id="pace-fill"></span></span>
       <span class="time-label">Birlikte: <strong id="time-together">0:00</strong></span>
       <span class="notes-label">Notlar: <strong id="notes-count">0/5</strong></span>
@@ -230,8 +320,9 @@
     <p id="pace-message" class="pace-message" aria-live="polite">Acele yok, buradayım.</p>
   </div>
 
-  <!-- GSAP: koşucunun adım animasyonu (Interaction Atlas · animasyon kümesi) -->
+  <!-- GSAP + ScrollTrigger (Interaction Atlas · animasyon kümesi) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -3,9 +3,12 @@
 //  Vaat: "Hızlı gidersen kısa anlatırım. Yavaşlarsan daha fazlasını."
 //
 //  RECIPROCITY: site ziyaretçinin kaydırma hızını tempo olarak okur ve
-//               koşucu + mesajla cevap verir.            → readPace(), say()
+//               koşucu, pist, kayan şerit ve mesajla cevap verir.
+//               → readPace(), setPace(), say()
 //  TEMPORALITY: yavaş tempoda geçen süre derin notları açar; site bir
-//               sonraki ziyarette açılan notları hatırlar. → updateDeepNotes(), memory
+//               sonraki ziyarette açılan notları hatırlar; finişte bu
+//               ziyaretin "koşu özeti" çıkar.
+//               → updateDeepNotes(), loadMemory(), updateResult()
 //  BİRLİKTE:    sprint atan ziyaretçinin sayacı durur. Cevap zamana bağlı.
 // =====================================================================
 
@@ -14,30 +17,41 @@
 //  sadece bu nesneyi değiştir.
 // ---------------------------------------------------------------------
 const DESIGN = {
-  // Tempo eşikleri (saniyede kaç piksel kaydırma)
-  WALK_MAX: 400,           // bunun altı = WALK (okuyor ya da duruyor)
-  JOG_MAX: 1500,           // WALK_MAX ile bunun arası = JOG, üstü = SPRINT
+  // --- Tempo eşikleri (saniyede kaç piksel kaydırma) ---
+  WALK_MAX: 400,            // bunun altı = WALK (okuyor ya da duruyor)
+  JOG_MAX: 1500,            // WALK_MAX ile bunun arası = JOG, üstü = SPRINT
 
-  SMOOTHING_SECONDS: 0.25, // hız ölçümünü yumuşatma süresi (büyürse site daha geç tepki verir)
-  SPRINT_HOLD_SECONDS: 1.2,// sprint algılanınca en az bu kadar sprint sayılır
-  NAV_IGNORE_SECONDS: 1.2, // menüden atlarken oluşan hızlı kaydırma tempo sayılmaz
+  SMOOTHING_SECONDS: 0.25,  // hız ölçümünü yumuşatma süresi (büyürse site daha geç tepki verir)
+  SPRINT_HOLD_SECONDS: 1.2, // sprint algılanınca en az bu kadar sprint sayılır
+  NAV_IGNORE_SECONDS: 1.2,  // menüden atlarken oluşan hızlı kaydırma tempo sayılmaz
 
-  // Derin notlar
-  DWELL_SECONDS: 4,        // bir notu açmak için gereken yavaş süre
+  // --- Derin notlar ---
+  DWELL_SECONDS: 4,         // bir notu açmak için gereken yavaş süre
   DWELL_RATE: { walk: 1, jog: 0.5, sprint: 0 }, // tempo başına sayaç hızı (sprint = durur)
-  VISIBLE_RATIO: 0.6,      // notun ne kadarı ekranda olunca sayılır
+  VISIBLE_RATIO: 0.6,       // notun ne kadarı ekranda olunca sayılır
 
-  // Koşucunun adım hızı (GSAP timeScale)
-  RUNNER_SPEED: { walk: 0.6, jog: 1.3, sprint: 2.8 },
-  STRIDE_SECONDS: 0.45,    // bir adımın süresi (timeScale 1 iken)
+  // --- Koşucu (GSAP) ---
+  STRIDE_SECONDS: 0.9,      // bir tam adım döngüsünün süresi (timeScale 1 iken)
+  RUNNER_SPEED: { walk: 0.55, jog: 1.2, sprint: 2.4 }, // adım hızı çarpanı
+  RUNNER_LEAN: { walk: 2, jog: 7, sprint: 14 },        // öne eğilme (derece)
+  DUST_EVERY: { walk: 0, jog: 0.35, sprint: 0.09 },    // kaç saniyede bir toz (0 = yok)
 
-  // Finiş: süresinin bu oranından fazlası sprint ise "sprintçi" sayılır
-  SPRINTER_SHARE: 0.4,
+  // --- Sahne hızları (piksel/sn) ---
+  TRACK_SPEED: { walk: 60, jog: 320, sprint: 900 },    // pist çizgilerinin kayma hızı
+  TICKER_SPEED: { walk: 30, jog: 110, sprint: 320 },   // sarı şeridin kayma hızı
 
-  // Geri dönen ziyaretçi: önceki ziyaret en az bu kadar sürdüyse hatırlanır
-  RETURN_MIN_SECONDS: 10,
+  // --- Spor saati: kaydırma hızını dakika/km'ye çevir ---
+  PACE_SLOWEST: 10,         // hiç kaydırmazken 10:00 /km
+  PACE_FASTEST: 3,          // en hızlıda 3:00 /km
+  SPEED_FOR_FASTEST: 2200,  // bu hızda (px/sn) en hızlı pace'e ulaşılır
+  PACE_MANUAL: { walk: 9.5, jog: 5.5, sprint: 3.4 },   // düğmeyle seçince
 
-  // Tempo değişince söylenen cümleler
+  // --- Finiş ---
+  SPRINTER_SHARE: 0.4,      // sürenin bu oranından fazlası sprint ise "sprintçi"
+  CONFETTI_COUNT: 60,
+  RETURN_MIN_SECONDS: 10,   // önceki ziyaret en az bu kadar sürdüyse hatırlanır
+
+  // --- Tempo değişince söylenen cümleler ---
   MESSAGES: {
     walk:   'Acele yok, buradayım.',
     jog:    'Güzel tempo. Böyle gidersen perde arkasını da görürsün.',
@@ -48,34 +62,52 @@ const DESIGN = {
 // ---------------------------------------------------------------------
 //  Sayfadaki elemanlar
 // ---------------------------------------------------------------------
+const $  = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
 const body        = document.body;
-const runner      = document.getElementById('runner');
-const track       = document.querySelector('.track');
-const paceName    = document.getElementById('pace-name');
-const paceFill    = document.getElementById('pace-fill');
-const paceMessage = document.getElementById('pace-message');
-const timeLabel   = document.getElementById('time-together');
-const notesLabel  = document.getElementById('notes-count');
-const finishMsg   = document.getElementById('finish-message');
-const returning   = document.getElementById('returning');
-const paceButtons = document.querySelectorAll('[data-set-pace]');
-const deepNotes   = document.querySelectorAll('[data-deep]');
+const runner      = $('#runner');
+const track       = $('.track');
+const paceName    = $('#pace-name');
+const paceFill    = $('#pace-fill');
+const paceMessage = $('#pace-message');
+const timeLabel   = $('#time-together');
+const notesLabel  = $('#notes-count');
+const finishMsg   = $('#finish-message');
+const returning   = $('#returning');
+const lanes       = $('.lanes');
+const speedLines  = $('.speed-lines');
+const ticker      = $('#ticker');
+const dust        = $('.dust');
+const runnerWrap  = $('.runner-wrap');
+const watch = { name: $('#w-pace-name'), pace: $('#w-pace'), dist: $('#w-dist'), time: $('#w-time') };
+const paceButtons = $$('[data-set-pace]');
+const deepNotes   = $$('[data-deep]');
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap = !!window.gsap;
+const animate = hasGsap && !reduceMotion;   // süslü animasyonlar sadece bu durumda
 
 // ---------------------------------------------------------------------
 //  Durum (state)
 // ---------------------------------------------------------------------
 const state = {
-  pace: 'walk',          // şu anki tempo: walk | jog | sprint
-  manualPace: 'auto',    // düğmeyle seçilen tempo (auto = kaydırmadan ölç)
-  speed: 0,              // yumuşatılmış kaydırma hızı (px/sn)
+  pace: 'walk',           // şu anki tempo: walk | jog | sprint
+  manualPace: 'auto',     // düğmeyle seçilen tempo (auto = kaydırmadan ölç)
+  speed: 0,               // yumuşatılmış kaydırma hızı (px/sn)
   lastY: window.scrollY,
   sprintUntil: 0,
   ignoreUntil: 0,
-  seconds: 0,            // birlikte geçen süre
+  seconds: 0,             // birlikte geçen süre
+  km: 0,                  // birlikte "koşulan" mesafe
+  minPerKm: DESIGN.PACE_SLOWEST,
   paceTime: { walk: 0, jog: 0, sprint: 0 },
-  progress: {},          // her derin notun sayacı (sn)
-  opened: new Set(),     // açılan notların kimlikleri
+  progress: {},           // her derin notun sayacı (sn)
+  opened: new Set(),      // açılan notların kimlikleri
+  trackX: 0,
+  tickerX: 0,
+  dustTimer: 0,
+  finished: false,
 };
 
 // ---------------------------------------------------------------------
@@ -92,6 +124,7 @@ function saveMemory() {
       visits: memory.visits,
       opened: [...state.opened],
       seconds: Math.round(state.seconds),
+      km: Number(state.km.toFixed(2)),
     }));
   } catch (e) { /* gizli pencerede kayıt olmayabilir, sorun değil */ }
 }
@@ -99,23 +132,93 @@ const previous = loadMemory();
 const memory = { visits: previous ? previous.visits + 1 : 1 };
 
 // ---------------------------------------------------------------------
-//  Koşucu animasyonu (GSAP)
+//  Koşucular (GSAP): büyük koşucu + alttaki küçük koşucu
+//  Hepsi tek bir "stride" zaman çizelgesinde; timeScale = adım hızı
 // ---------------------------------------------------------------------
-let stride = null;   // adım döngüsü
-let moveRunner;      // koşucuyu pistte ilerleten fonksiyon
+let stride = null;
+let moveRunner;
 
-if (window.gsap && !reduceMotion) {
-  const hip = '18 28', shoulder = '20 16';
-  stride = gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: DESIGN.STRIDE_SECONDS, ease: 'sine.inOut' } })
-    .fromTo('.leg-front', { rotation: -28, svgOrigin: hip }, { rotation: 28, svgOrigin: hip }, 0)
-    .fromTo('.leg-back',  { rotation: 28,  svgOrigin: hip }, { rotation: -28, svgOrigin: hip }, 0)
-    .fromTo('.arm-front', { rotation: 30,  svgOrigin: shoulder }, { rotation: -30, svgOrigin: shoulder }, 0)
-    .fromTo('.arm-back',  { rotation: -30, svgOrigin: shoulder }, { rotation: 30, svgOrigin: shoulder }, 0);
+if (animate) {
+  const C = DESIGN.STRIDE_SECONDS;
+  const ease = 'sine.inOut';
+  const HIP = '56 84', KNEE = '56 116', SHOULDER = '62 42';
+
+  // Kalça ve diz etrafında dönsünler
+  gsap.set('.big-runner .thigh-front, .big-runner .thigh-back', { svgOrigin: HIP });
+  gsap.set('.big-runner .shin', { svgOrigin: KNEE });
+  gsap.set('.big-runner .arm-front, .big-runner .arm-back', { svgOrigin: SHOULDER });
+
+  // Bir bacağın döngüsü: itiş → diz yukarı → uzanma → basma → itiş
+  const THIGH = [30, 5, -45, -10, 30];
+  const SHIN  = [15, 105, 20, 5, 15];
+  const half  = (arr) => [arr[2], arr[3], arr[0], arr[1], arr[2]]; // yarım döngü kaydır
+
+  stride = gsap.timeline({ repeat: -1, defaults: { duration: C, ease: 'none' } })
+    .to('.big-runner .thigh-front',       { keyframes: { rotation: THIGH, easeEach: ease } }, 0)
+    .to('.big-runner .thigh-front .shin', { keyframes: { rotation: SHIN,  easeEach: ease } }, 0)
+    .to('.big-runner .thigh-back',        { keyframes: { rotation: half(THIGH), easeEach: ease } }, 0)
+    .to('.big-runner .thigh-back .shin',  { keyframes: { rotation: half(SHIN),  easeEach: ease } }, 0)
+    .to('.big-runner .arm-front', { keyframes: { rotation: [-40, 0, 40, 0, -40], easeEach: ease } }, 0)
+    .to('.big-runner .arm-back',  { keyframes: { rotation: [40, 0, -40, 0, 40], easeEach: ease } }, 0)
+    .to('.big-runner .body',      { keyframes: { y: [0, -6, 0, -6, 0], easeEach: ease } }, 0)
+    // küçük koşucu
+    .to('#runner .leg-front', { keyframes: { rotation: [-28, 28, -28], easeEach: ease }, svgOrigin: '18 28' }, 0)
+    .to('#runner .leg-back',  { keyframes: { rotation: [28, -28, 28],  easeEach: ease }, svgOrigin: '18 28' }, 0)
+    .to('#runner .arm-front', { keyframes: { rotation: [30, -30, 30],  easeEach: ease }, svgOrigin: '20 16' }, 0)
+    .to('#runner .arm-back',  { keyframes: { rotation: [-30, 30, -30], easeEach: ease }, svgOrigin: '20 16' }, 0);
+
   stride.timeScale(DESIGN.RUNNER_SPEED.walk);
+  gsap.set(runnerWrap, { rotation: DESIGN.RUNNER_LEAN.walk, transformOrigin: '50% 100%' });
   moveRunner = gsap.quickTo(runner, 'x', { duration: 0.5, ease: 'power2.out' });
 } else {
   // Hareket azaltılmışsa ya da GSAP yüklenemediyse: koşucu sadece yer değiştirir
   moveRunner = (x) => { runner.style.transform = `translateX(${x}px)`; };
+}
+
+// ---------------------------------------------------------------------
+//  Açılış animasyonu: başlık harf harf, sonra sahne
+// ---------------------------------------------------------------------
+// Başlığı kelime > harf olarak böl (kelimeler satır sonunda bölünmesin)
+function splitChars(el) {
+  const words = el.textContent.split(' ');
+  el.textContent = '';
+  words.forEach((word, i) => {
+    const w = document.createElement('span');
+    w.className = 'word';
+    w.setAttribute('aria-hidden', 'true');
+    [...word].forEach((ch) => {
+      const c = document.createElement('span');
+      c.className = 'char';
+      c.textContent = ch;
+      w.appendChild(c);
+    });
+    el.appendChild(w);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+  return el.querySelectorAll('.char');
+}
+
+if (animate) {
+  const chars = splitChars($('#hero-title'));
+  gsap.timeline({ defaults: { ease: 'power4.out' } })
+    .from(chars, { yPercent: 120, rotation: 10, opacity: 0, duration: 0.9, stagger: 0.04 })
+    .from('.promise, .returning:not([hidden]), .how li', { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.5')
+    .from('.watch', { y: 30, opacity: 0, duration: 0.7 }, '-=0.6')
+    .from('.runner-wrap', { xPercent: -260, duration: 1.4, ease: 'power3.out' }, 0.2)
+    .from('.track-plane', { opacity: 0, duration: 1 }, 0);
+
+  // Bölümler kaydırınca belirsin (ScrollTrigger)
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.reveal').forEach((el) => {
+      gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    });
+    gsap.utils.toArray('.km-mark').forEach((el) => {
+      gsap.fromTo(el, { yPercent: 30 }, { yPercent: -40, ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -148,11 +251,61 @@ function setPace(pace) {
   state.pace = pace;
   body.dataset.pace = pace;
   paceName.textContent = pace.toUpperCase();
+  watch.name.textContent = pace.toUpperCase();
   say(DESIGN.MESSAGES[pace]);
-  if (stride) gsap.to(stride, { timeScale: DESIGN.RUNNER_SPEED[pace], duration: 0.4 });
+  if (stride) {
+    gsap.to(stride, { timeScale: DESIGN.RUNNER_SPEED[pace], duration: 0.5 });
+    gsap.to(runnerWrap, { rotation: DESIGN.RUNNER_LEAN[pace], duration: 0.6, ease: 'power2.out' });
+  }
 }
 
 function say(text) { paceMessage.textContent = text; }
+
+// ---------------------------------------------------------------------
+//  Sahne: pist çizgileri, hız çizgileri, kayan şerit, toz
+// ---------------------------------------------------------------------
+function updateScene(dt) {
+  if (!animate) return;
+
+  state.trackX -= dt * DESIGN.TRACK_SPEED[state.pace];
+  lanes.style.setProperty('--track-x', `${state.trackX}px`);
+  speedLines.style.setProperty('--track-x', `${state.trackX * 1.8}px`);
+
+  const half = ticker.scrollWidth / 2;
+  state.tickerX -= dt * DESIGN.TICKER_SPEED[state.pace];
+  if (-state.tickerX >= half) state.tickerX += half;
+  ticker.style.transform = `translateX(${state.tickerX}px)`;
+
+  const every = DESIGN.DUST_EVERY[state.pace];
+  if (every > 0) {
+    state.dustTimer += dt;
+    if (state.dustTimer >= every) { state.dustTimer = 0; kickDust(); }
+  }
+}
+
+function kickDust() {
+  const p = document.createElement('i');
+  dust.appendChild(p);
+  gsap.fromTo(p,
+    { x: 0, y: 0, scale: gsap.utils.random(0.6, 1.4), opacity: 0.8 },
+    { x: gsap.utils.random(-140, -60), y: gsap.utils.random(-34, -8), scale: 0.2, opacity: 0,
+      duration: gsap.utils.random(0.5, 0.9), ease: 'power2.out', onComplete: () => p.remove() });
+}
+
+// ---------------------------------------------------------------------
+//  Spor saati: pace (dk/km), mesafe, süre
+// ---------------------------------------------------------------------
+function updateWatch(dt) {
+  const target = state.manualPace === 'auto'
+    ? DESIGN.PACE_SLOWEST - (DESIGN.PACE_SLOWEST - DESIGN.PACE_FASTEST) * Math.min(1, state.speed / DESIGN.SPEED_FOR_FASTEST)
+    : DESIGN.PACE_MANUAL[state.manualPace];
+  state.minPerKm += (target - state.minPerKm) * Math.min(1, dt * 4);   // rakamlar yumuşak değişsin
+  state.km += dt / (state.minPerKm * 60);
+
+  watch.pace.textContent = formatPace(state.minPerKm);
+  watch.dist.textContent = state.km.toFixed(2);
+  watch.time.textContent = formatTime(state.seconds);
+}
 
 // ---------------------------------------------------------------------
 //  TEMPORALITY: derin notlar yavaş tempoda geçen süreyle açılır
@@ -182,13 +335,13 @@ function updateDeepNotes(dt) {
     label.textContent = `Açılıyor… ${Math.floor(state.progress[id])}/${DESIGN.DWELL_SECONDS} sn`;
 
     if (done >= 1) {
-      openNote(note);
+      openNote(note, true);
       say('Yavaşladın, sana bir şey anlattım. +1 not');
     }
   });
 }
 
-function openNote(note) {
+function openNote(note, celebrate) {
   const id = note.dataset.deep;
   if (state.opened.has(id)) return;
   state.opened.add(id);
@@ -196,12 +349,15 @@ function openNote(note) {
   note.classList.add('is-open');
   note.querySelector('[data-state-label]').textContent = '✓ Açıldı';
   notesLabel.textContent = `${state.opened.size}/${deepNotes.length}`;
+  if (celebrate && animate) {
+    gsap.from(note.querySelector('.deep-body'), { height: 0, opacity: 0, duration: 0.6, ease: 'power3.out', clearProps: 'height' });
+  }
   saveMemory();
 }
 
 // Etkileşimsiz erişim: tüm notları tek düğmeyle aç
-document.getElementById('open-all').addEventListener('click', () => {
-  deepNotes.forEach(openNote);
+$('#open-all').addEventListener('click', () => {
+  deepNotes.forEach((n) => openNote(n, false));
   say('Tüm notlar açık. Kestirme yol da bir tempo.');
 });
 
@@ -217,16 +373,20 @@ paceButtons.forEach((btn) => {
 });
 
 // Menüden bir bölüme atlarken oluşan hızlı kaydırmayı sprint sayma
-document.querySelectorAll('a[href^="#"]').forEach((a) => {
+$$('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', () => { state.ignoreUntil = performance.now() / 1000 + DESIGN.NAV_IGNORE_SECONDS; });
 });
 
 // ---------------------------------------------------------------------
-//  Finiş: nasıl koştuğuna göre mesaj
+//  Finiş: şerit kopar, koşu özeti çıkar, mesaj temponu yorumlar
 // ---------------------------------------------------------------------
 function formatTime(s) {
   const m = Math.floor(s / 60), sec = Math.floor(s % 60);
   return `${m}:${String(sec).padStart(2, '0')}`;
+}
+function formatPace(minPerKm) {
+  const m = Math.floor(minPerKm), s = Math.round((minPerKm - m) * 60);
+  return s === 60 ? `${m + 1}:00` : `${m}:${String(s).padStart(2, '0')}`;
 }
 
 function finishText() {
@@ -234,7 +394,7 @@ function finishText() {
   const notes = state.opened.size, all = deepNotes.length;
   const time = formatTime(state.seconds);
   if (state.paceTime.sprint / total > DESIGN.SPRINTER_SHARE) {
-    return `Çoğunlukla sprint attın. Sorun değil, kısa yol hemen aşağıda. Bir gün yavaş gel, ${all - notes} notum hâlâ seni bekliyor.`;
+    return `Çoğunlukla sprint attın. Sorun değil, kısa yol hemen yanda. Bir gün yavaş gel, ${all - notes} notum hâlâ seni bekliyor.`;
   }
   if (notes === all) {
     return `Sabırla koştun: ${time} birlikte koştuk ve ${all} notun hepsini açtın. Artık nasıl çalıştığımı biliyorsun. Bir şey denemek istersen yaz.`;
@@ -242,9 +402,46 @@ function finishText() {
   return `${time} birlikte koştuk, ${notes}/${all} not açtın. İyi tempoydu. Kalanlar için geri gelebilirsin, ben hatırlarım.`;
 }
 
+function updateResult() {
+  const total = Math.max(1, state.seconds);
+  const share = (p) => Math.round((state.paceTime[p] / total) * 100);
+  const w = share('walk'), j = share('jog'), s = Math.max(0, 100 - w - j);
+  $('#r-time').textContent = formatTime(state.seconds);
+  $('#r-dist').textContent = `${state.km.toFixed(2)} km`;
+  $('#r-pace').textContent = state.km > 0.005 ? `${formatPace(state.seconds / 60 / state.km)} /km` : '–';
+  $('#r-notes').textContent = `${state.opened.size}/${deepNotes.length}`;
+  $('#ps-walk').style.width = `${w}%`;
+  $('#ps-jog').style.width = `${j}%`;
+  $('#ps-sprint').style.width = `${s}%`;
+  $('#pace-split-text').textContent = `Walk ${w}% · Jog ${j}% · Sprint ${s}%`;
+  finishMsg.textContent = finishText();
+}
+
+function breakTape() {
+  if (state.finished) return;
+  state.finished = true;
+  if (!animate) return;
+  gsap.to('.tape-left',  { rotation: 28, xPercent: -20, y: 140, opacity: 0, duration: 1.4, ease: 'power2.in' });
+  gsap.to('.tape-right', { rotation: -28, xPercent: 20, y: 140, opacity: 0, duration: 1.4, ease: 'power2.in' });
+  const box = $('.confetti');
+  const colors = ['#d7ff3c', '#f2ede3', '#ff6a3d', '#5fb0ff', '#8fd16f'];
+  for (let i = 0; i < DESIGN.CONFETTI_COUNT; i++) {
+    const c = document.createElement('i');
+    c.style.background = colors[i % colors.length];
+    box.appendChild(c);
+    gsap.fromTo(c, { x: 0, y: 0, rotation: 0, opacity: 1 }, {
+      x: gsap.utils.random(-520, 520), y: gsap.utils.random(120, 520),
+      rotation: gsap.utils.random(-540, 540), opacity: 0,
+      duration: gsap.utils.random(1.4, 2.4), ease: 'power2.out', onComplete: () => c.remove(),
+    });
+  }
+}
+
+let finishVisible = false;
 new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) finishMsg.textContent = finishText();
-}, { threshold: 0.4 }).observe(document.getElementById('finish'));
+  finishVisible = entries[0].isIntersecting;
+  if (finishVisible) { updateResult(); breakTape(); }
+}, { threshold: 0.25 }).observe($('#finish'));
 
 // ---------------------------------------------------------------------
 //  Geri dönen ziyaretçi (Temporality)
@@ -253,11 +450,11 @@ if (previous && (previous.seconds >= DESIGN.RETURN_MIN_SECONDS || (previous.open
   const oldNotes = previous.opened || [];
   oldNotes.forEach((id) => {
     const note = document.querySelector(`[data-deep="${id}"]`);
-    if (note) openNote(note);
+    if (note) openNote(note, false);
   });
   returning.textContent = oldNotes.length > 0
-    ? `Tekrar hoş geldin. Geçen sefer ${formatTime(previous.seconds || 0)} birlikte koştuk ve ${oldNotes.length} not açmıştın. Açtıkların açık bekliyor.`
-    : `Tekrar hoş geldin. Geçen sefer ${formatTime(previous.seconds || 0)} birlikte koştuk ama hiç not açmadın. Bu sefer biraz yavaşla.`;
+    ? `↺ Tekrar hoş geldin. Geçen sefer ${formatTime(previous.seconds || 0)} birlikte koştuk ve ${oldNotes.length} not açmıştın. Açtıkların açık bekliyor.`
+    : `↺ Tekrar hoş geldin. Geçen sefer ${formatTime(previous.seconds || 0)} birlikte koştuk ama hiç not açmadın. Bu sefer biraz yavaşla.`;
   returning.hidden = false;
 }
 saveMemory();
@@ -267,7 +464,7 @@ notesLabel.textContent = `${state.opened.size}/${deepNotes.length}`;
 //  Ana döngü: her karede ölç → karar ver → cevap ver
 // ---------------------------------------------------------------------
 let last = performance.now() / 1000;
-let saveTimer = 0;
+let saveTimer = 0, resultTimer = 0;
 
 function loop() {
   const now = performance.now() / 1000;
@@ -287,12 +484,17 @@ function loop() {
     : { walk: 0.2, jog: 0.55, sprint: 1 }[state.manualPace];
   paceFill.style.width = `${Math.max(8, level * 100)}%`;
 
-  // Koşucu pistte sayfanın ne kadarını geçtiysen o kadar ilerler
+  // Küçük koşucu: sayfanın ne kadarını geçtiysen pistte o kadar ilerler
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const pageDone = max > 0 ? window.scrollY / max : 0;
-  moveRunner(pageDone * (track.clientWidth - 90));
+  moveRunner(pageDone * (track.clientWidth - 70));
 
+  updateScene(dt);
+  updateWatch(dt);
   updateDeepNotes(dt);
+
+  resultTimer += dt;
+  if (finishVisible && resultTimer > 1) { resultTimer = 0; updateResult(); }
 
   saveTimer += dt;
   if (saveTimer > 5) { saveTimer = 0; saveMemory(); }

@@ -52,6 +52,14 @@ Acele eden ziyaretçi bir ilerleme çizgisi ve "yavaşla" ipucunu görüyor. **"
 
 Tüm eşikler `script.js` dosyasının en üstündeki `DESIGN` nesnesinde duruyor, böylece canlı değişiklikte tek bir sayıyı değiştirmek yetiyor.
 
-## 5 · Eskiz (kâğıt)
+## 5 · Wireframe'den son hâle ne değişti?
+
+- **Tema:** Açık kâğıt rengi yerine gece yarışı teması seçildi: koyu zemin, pist kırmızısı (tartan) ve neon sarı vurgu. Koşu temasını ilk saniyede hissettirmek için.
+- **Hero:** Düz pist çizgisi yerine perspektifli bir stadyum geldi. Büyük koşucunun diz ve dirsek eklemleri var. Pist çizgileri, hız çizgileri ve sarı kayan şerit ziyaretçinin temposunda akıyor.
+- **Spor saati:** Kaydırma hızı dakika/km'ye çevriliyor. Saatte tempo, pace, mesafe ve süre görünüyor.
+- **Finish:** Finiş şeridi kopuyor ve bu ziyaretin "koşu özeti" çıkıyor: süre, mesafe, ortalama pace, açılan notlar ve tempo dağılımı.
+- **Aynı kalan:** Vaat, iki öncül, derin not kuralı ve `DESIGN` sabitleri.
+
+## 6 · Eskiz (kâğıt)
 
 _Buraya kâğıt eskizinin telefon fotoğrafı gelecek: `04-eskiz.jpg`._

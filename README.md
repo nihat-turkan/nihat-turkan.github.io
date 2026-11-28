@@ -22,7 +22,7 @@ Bütün eşikler ve süreler `script.js` dosyasının en üstündeki `DESIGN` ne
 
 ## Kütüphane
 
-- **GSAP 3.13** (CDN): koşucunun adım döngüsü (`gsap.timeline`), tempoya göre hızlanması (`timeScale`) ve pistte ilerlemesi (`gsap.quickTo`).
+- **GSAP 3.13 + ScrollTrigger** (CDN): koşucunun eklemli adım döngüsü (`gsap.timeline` + keyframes), tempoya göre hızlanması (`timeScale`), başlığın harf harf açılışı, bölümlerin kaydırınca belirmesi (ScrollTrigger) ve finişte kopan şerit + konfeti.
 - **Interaction Atlas kümesi:** Animasyon
 - **Düşünüp seçmediğim kütüphane:** p5.js. Tüm sahneyi canvas'ta çizmem gerekecekti. Benim ihtiyacım sadece bir SVG koşucunun hızını değiştirmekti, bunun için GSAP'ın `timeScale` özelliği tek satırda yetiyor.
 
@@ -49,7 +49,7 @@ Site haritası, wireframe'ler ve eskiz [process/](process/) klasöründe.
 ## Krediler
 
 - [GSAP](https://gsap.com) (GreenSock, standart lisans)
-- Yazı tipleri: Fraunces, DM Sans, IBM Plex Mono (SIL Open Font License, `assets/fonts/`)
+- Yazı tipleri: Fraunces, DM Sans, IBM Plex Mono (SIL Open Font License, `assets/fonts/`) ve Anton (SIL OFL, Google Fonts)
 - Pazarlık Tezgâhı, lab'ın Eye Field kaynak paketinden uyarlandı. Diğer projeler NMED 3203 lab deneylerinden yola çıktı.
 
 ## Yapay zekâ notu
