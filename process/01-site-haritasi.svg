@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="760" fill="#fafaf7"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#222">Site haritası · tek sayfa, bir koşu parkuru</text>
+  <text x="40" y="70" font-size="14" fill="#666">Yukarıdan aşağıya: Start → Finish. Header sabit, menü her bölüme atlar.</text>
+
+  <!-- sticky header -->
+  <rect x="40" y="96" width="820" height="56" rx="8" fill="#e9e9e4" stroke="#555" stroke-width="2"/>
+  <text x="60" y="130" font-size="15" font-weight="700" fill="#222">HEADER (sabit)</text>
+  <text x="200" y="130" font-size="13" fill="#444">NT logo · Nihat Türkan · menü: Start / About / Projects / Finish · tempo düğmeleri [Yürü][Jog][Sprint]</text>
+
+  <!-- track line -->
+  <line x1="120" y1="180" x2="120" y2="690" stroke="#999" stroke-width="6" stroke-dasharray="14 10"/>
+
+  <g font-size="14" fill="#333">
+    <!-- hero -->
+    <circle cx="120" cy="210" r="14" fill="#fff" stroke="#222" stroke-width="3"/>
+    <rect x="170" y="180" width="690" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="190" y="208" font-weight="700" font-size="16">1 · HERO = START</text>
+    <text x="190" y="232">Vaat cümlesi · koşucu + pist · tempo göstergesi (WALK/JOG/SPRINT)</text>
+    <text x="190" y="252" fill="#777">Kaydır ya da tempo düğmesine bas → koşucu ziyaretçinin temposunda koşar</text>
+
+    <!-- about -->
+    <circle cx="120" cy="320" r="14" fill="#fff" stroke="#222" stroke-width="3"/>
+    <rect x="170" y="290" width="690" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="190" y="318" font-weight="700" font-size="16">2 · ABOUT = 1. KM</text>
+    <text x="190" y="342">Kısa bio · ilgi alanları (koşu, etkileşimli medya) · üretim yaklaşımı (dene-yanıl)</text>
+    <text x="190" y="362" fill="#777">+ derin not: yavaş okuyana "neden dene-yanıl" paragrafı açılır</text>
+
+    <!-- projects -->
+    <circle cx="120" cy="440" r="14" fill="#fff" stroke="#222" stroke-width="3"/>
+    <rect x="170" y="400" width="690" height="110" rx="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="190" y="428" font-weight="700" font-size="16">3 · PROJECTS = PARKUR</text>
+    <text x="190" y="452">5 kart: Key Orchestra · Pazarlık Tezgâhı · Pace Track · Rewind Runner · Late Signal (Ödev 1)</text>
+    <text x="190" y="474">Her kart: başlık · tek satır · görsel · link → /proje-adi/</text>
+    <text x="190" y="496" fill="#777">+ derin not: kartın önünde yavaş tempoda kal → "nasıl dene-yanıl ile yaptım" açılır</text>
+
+    <!-- contact -->
+    <circle cx="120" cy="575" r="14" fill="#222"/>
+    <rect x="170" y="540" width="690" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="190" y="568" font-weight="700" font-size="16">4 · CONTACT = FINISH</text>
+    <text x="190" y="592">E-posta · Instagram · GitHub (her zaman görünür)</text>
+    <text x="190" y="612" fill="#777">Finiş mesajı ziyaretçinin temposuna ve açtığı not sayısına göre değişir</text>
+
+    <!-- footer -->
+    <rect x="170" y="650" width="690" height="56" rx="8" fill="#e9e9e4" stroke="#555" stroke-width="2"/>
+    <text x="190" y="684" font-weight="700" font-size="16">5 · FOOTER</text>
+    <text x="300" y="684">© 2026 Nihat Türkan · krediler · başa dön</text>
+  </g>
+  <text x="40" y="740" font-size="12" fill="#888">Ödev 2 · process/01 · site haritası</text>
+</svg>

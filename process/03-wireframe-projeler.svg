@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="640" fill="#fafaf7"/>
+  <text x="40" y="40" font-size="22" font-weight="700" fill="#222">Wireframe · Projects (parkur)</text>
+  <text x="40" y="64" font-size="14" fill="#666">Ön yüz her zaman görünür · derin not yavaş tempoda kalınca açılır</text>
+
+  <g font-size="13" fill="#333">
+    <!-- card 1: unlocked -->
+    <rect x="40" y="90" width="260" height="440" rx="10" fill="#fff" stroke="#222" stroke-width="2"/>
+    <rect x="56" y="106" width="228" height="128" fill="#e9e9e4" stroke="#999"/>
+    <line x1="56" y1="106" x2="284" y2="234" stroke="#bbb"/><line x1="284" y1="106" x2="56" y2="234" stroke="#bbb"/>
+    <text x="140" y="174" fill="#777">görsel</text>
+    <text x="56" y="262" font-size="11" fill="#777">ÖDEV 1 · FEEDBACK × TEMPORALITY</text>
+    <text x="56" y="286" font-size="17" font-weight="700">Late Signal</text>
+    <text x="56" y="308">Enerji çubuğu 1,5 sn geriden gelen</text>
+    <text x="56" y="326">engelli koşu.</text>
+    <text x="56" y="352" font-weight="700">Projeyi aç →</text>
+    <line x1="56" y1="370" x2="284" y2="370" stroke="#ccc"/>
+    <text x="56" y="394" font-weight="700">✓ DERİN NOT AÇIK</text>
+    <text x="56" y="416">"İlk sürümde gecikme 3 sn idi,</text>
+    <text x="56" y="434">kimse geçemedi. 1,5'e indirdim..."</text>
+    <rect x="56" y="456" width="228" height="10" rx="5" fill="#222"/>
+    <text x="56" y="486" font-size="11" fill="#777">ilerleme dolu: 4 / 4 sn</text>
+
+    <!-- card 2: in progress -->
+    <rect x="320" y="90" width="260" height="440" rx="10" fill="#fff" stroke="#222" stroke-width="2"/>
+    <rect x="336" y="106" width="228" height="128" fill="#e9e9e4" stroke="#999"/>
+    <line x1="336" y1="106" x2="564" y2="234" stroke="#bbb"/><line x1="564" y1="106" x2="336" y2="234" stroke="#bbb"/>
+    <text x="420" y="174" fill="#777">görsel</text>
+    <text x="336" y="262" font-size="11" fill="#777">04 · TEMPORALITY</text>
+    <text x="336" y="286" font-size="17" font-weight="700">Rewind Runner</text>
+    <text x="336" y="308">Düştüğün yeri iz olarak bırakan</text>
+    <text x="336" y="326">geri sarmalı koşu.</text>
+    <text x="336" y="352" font-weight="700">Projeyi aç →</text>
+    <line x1="336" y1="370" x2="564" y2="370" stroke="#ccc"/>
+    <text x="336" y="394" font-weight="700">… DERİN NOT AÇILIYOR</text>
+    <rect x="336" y="456" width="228" height="10" rx="5" fill="none" stroke="#222"/>
+    <rect x="336" y="456" width="114" height="10" rx="5" fill="#222"/>
+    <text x="336" y="486" font-size="11" fill="#777">yavaş tempoda kal: 2 / 4 sn</text>
+
+    <!-- card 3: sprinting -->
+    <rect x="600" y="90" width="260" height="440" rx="10" fill="#fff" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
+    <rect x="616" y="106" width="228" height="128" fill="#e9e9e4" stroke="#999"/>
+    <line x1="616" y1="106" x2="844" y2="234" stroke="#bbb"/><line x1="844" y1="106" x2="616" y2="234" stroke="#bbb"/>
+    <text x="700" y="174" fill="#777">görsel</text>
+    <text x="616" y="262" font-size="11" fill="#777">03 · FEEDBACK</text>
+    <text x="616" y="286" font-size="17" font-weight="700">Pace Track</text>
+    <text x="616" y="308">Planla gerçekleşenin ayrıştığı</text>
+    <text x="616" y="326">tempo pisti.</text>
+    <text x="616" y="352" font-weight="700">Projeyi aç →</text>
+    <line x1="616" y1="370" x2="844" y2="370" stroke="#ccc"/>
+    <text x="616" y="394" font-weight="700">⏸ SPRİNT: SAYAÇ DURDU</text>
+    <text x="616" y="416">"Çok hızlısın. Yavaşla ki</text>
+    <text x="616" y="434">anlatayım."</text>
+    <rect x="616" y="456" width="228" height="10" rx="5" fill="none" stroke="#222" stroke-dasharray="4 3"/>
+    <text x="616" y="486" font-size="11" fill="#777">0 / 4 sn</text>
+  </g>
+
+  <rect x="40" y="550" width="200" height="34" rx="17" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="66" y="572" font-size="14" font-weight="700">Tüm notları aç</text>
+  <text x="256" y="572" font-size="13" fill="#555">← içerik etkileşimsiz de erişilebilir (rubrik şartı)</text>
+  <text x="40" y="616" font-size="12" fill="#888">Durumlar sadece renkle değil; ✓ / … / ⏸ işaretleri, yazı ve kesikli çerçeve ile ayrılıyor. + Key Orchestra ve Pazarlık Tezgâhı kartları aynı yapıda.</text>
+</svg>

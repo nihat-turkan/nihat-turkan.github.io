@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="620" fill="#fafaf7"/>
+  <text x="40" y="40" font-size="22" font-weight="700" fill="#222">Wireframe · Hero (Start çizgisi)</text>
+
+  <!-- browser frame -->
+  <rect x="40" y="60" width="820" height="500" rx="10" fill="#fff" stroke="#222" stroke-width="2"/>
+  <!-- header -->
+  <rect x="40" y="60" width="820" height="50" rx="10" fill="#e9e9e4" stroke="#222" stroke-width="2"/>
+  <rect x="58" y="72" width="28" height="28" rx="4" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="64" y="92" font-size="12" font-weight="700">NT</text>
+  <text x="96" y="91" font-size="14" font-weight="700">Nihat Türkan</text>
+  <text x="300" y="91" font-size="13" fill="#444">Start · About · Projects · Finish</text>
+  <g font-size="12">
+    <rect x="610" y="74" width="64" height="24" rx="12" fill="#fff" stroke="#222"/><text x="625" y="91">Yürü</text>
+    <rect x="680" y="74" width="64" height="24" rx="12" fill="#222"/><text x="700" y="91" fill="#fff">Jog</text>
+    <rect x="750" y="74" width="80" height="24" rx="12" fill="#fff" stroke="#222"/><text x="765" y="91">Sprint</text>
+  </g>
+
+  <!-- promise text -->
+  <text x="80" y="170" font-size="34" font-weight="700" fill="#222">Benimle koş.</text>
+  <text x="80" y="208" font-size="18" fill="#444">Hızlı gidersen kısa anlatırım. Yavaşlarsan daha fazlasını.</text>
+  <text x="80" y="236" font-size="13" fill="#888">(vaat ilk saniyede okunuyor)</text>
+
+  <!-- track -->
+  <rect x="80" y="300" width="740" height="110" rx="55" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="10 8"/>
+  <line x1="80" y1="355" x2="820" y2="355" stroke="#ccc" stroke-width="2"/>
+  <!-- runner stick figure -->
+  <g stroke="#222" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(300 312)">
+    <circle cx="0" cy="0" r="9" fill="#222"/>
+    <line x1="0" y1="10" x2="-4" y2="44"/>
+    <line x1="-4" y1="44" x2="-22" y2="70"/>
+    <line x1="-4" y1="44" x2="16" y2="66"/>
+    <line x1="-2" y1="22" x2="20" y2="34"/>
+    <line x1="-2" y1="22" x2="-22" y2="30"/>
+  </g>
+  <text x="345" y="330" font-size="13" fill="#555">← koşucu ziyaretçinin temposunda koşar (GSAP)</text>
+  <line x1="770" y1="300" x2="770" y2="410" stroke="#222" stroke-width="3"/>
+  <text x="730" y="430" font-size="12" fill="#555">FINISH ↓</text>
+
+  <!-- tempo meter -->
+  <text x="80" y="470" font-size="14" font-weight="700">TEMPO: JOG</text>
+  <rect x="190" y="456" width="300" height="18" rx="9" fill="none" stroke="#222" stroke-width="2"/>
+  <rect x="190" y="456" width="150" height="18" rx="9" fill="#888"/>
+  <text x="510" y="470" font-size="13" fill="#555">Birlikte koştuğumuz süre: 0:42</text>
+  <text x="80" y="505" font-size="13" fill="#555">Mesaj alanı (aria-live): "Güzel tempo. Böyle devam edersen projelerin perde arkasını da görürsün."</text>
+
+  <text x="80" y="540" font-size="13" fill="#888">↓ kaydır ya da tempo düğmesi seç</text>
+
+  <!-- annotations -->
+  <text x="40" y="590" font-size="12" fill="#888">Not: tempo hem yazı (WALK/JOG/SPRINT) hem çubuk uzunluğu ile gösteriliyor, sadece renk değil. prefers-reduced-motion açıksa koşucu animasyonu yerine sadece etiket değişir.</text>
+</svg>
