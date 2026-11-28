@@ -6,17 +6,19 @@ NMED 3203 Interactive Media Applications, Ödev 2: kişisel web sitesi.
 
 ## Etkileşim vaadi
 
-> "Benimle koş: hızlı gidersen kısa anlatırım, yavaşlarsan daha fazlasını."
+> "Benimle koş. Gerçek bir yarı maratonumda yanımda ol. Hızlanırsan beni yakalarsın ama az görürsün; yavaşlarsan geride kalırsın ama sana daha fazlasını anlatırım."
 
-Site ziyaretçinin kaydırma hızını onun koşu temposu olarak okur (WALK / JOG / SPRINT). Alttaki pist şeridinde bir koşucu ziyaretçiyle aynı tempoda koşar. Yavaş tempoda bir bölümde kalan ziyaretçiye o bölümün **derin notu** açılır. Sprint atanın sayacı durur ve site "yavaşla ki anlatayım" der.
+Sayfa 21.1 km'lik bir parkur: hero 0 km, Finish bölümü 21.1 km. Ziyaretçi kaydırmaya başlayınca yarış başlar. Yanında **hayalet Nihat** koşar: 11 Ekim 2026'daki gerçek yarı maratonumun (1:47:14) Strava'dan alınan kilometre süreleriyle, 40 kat hızlandırılmış olarak. Spor saati yarış saatini, iki koşucunun km'sini ve aradaki farkı gösterir. Yavaş tempoda bir bölümde kalan ziyaretçiye o bölümün **derin notu** açılır, sprint atanın sayacı durur. Finişte ziyaretçinin süresi benim gerçek sürem ile karşılaştırılır.
 
 ## Öncüller (premises)
 
 | Öncül | Sitede nerede | Kodda nerede (`assets/script.js`) |
 |---|---|---|
-| **02 · Reciprocity** | Site temponu fark eder, koşucu ve mesajla cevap verir | `readPace()`, `setPace()`, `say()` |
-| **04 · Temporality** | Yavaş geçen süre derin notları açar. Site bir sonraki ziyarette açılan notları hatırlar. | `updateDeepNotes()`, `loadMemory()`, `saveMemory()` |
-| **Birlikte** | Cevap zamana bağlı: sprint atan ziyaretçinin sayacı durur (`DWELL_RATE.sprint = 0`) | `updateDeepNotes()` |
+| **02 · Reciprocity** | Site temponu fark eder. Koşucu, pist ve mesajlarla cevap verir. Hayaleti geçince ya da geride kalınca konuşur. | `readPace()`, `setPace()`, `updateRace()`, `announce()` |
+| **04 · Temporality** | Gerçek bir yarışın zamanı (`DESIGN.RACE.splits`) sitenin zamanına dönüşür (`TIME_SCALE`). Yavaş geçen süre derin notları açar. Site bir sonraki ziyarette notları ve en iyi süreni hatırlar. | `ghostKmAt()`, `ghostTimeAt()`, `updateDeepNotes()`, `loadMemory()` |
+| **Birlikte** | İkilem: hızlanırsan hayaleti geçersin ama sayaç durur, notlar kapalı kalır (`DWELL_RATE.sprint = 0`) | `updateRace()`, `updateDeepNotes()` |
+
+Veri: Strava, 11 Ekim 2026 koşusu, sadece kilometre süreleri. Harita ve konum bilgisi kullanılmadı.
 
 Bütün eşikler ve süreler `script.js` dosyasının en üstündeki `DESIGN` nesnesinde.
 

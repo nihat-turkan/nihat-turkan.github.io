@@ -25,6 +25,7 @@
     <nav class="menu" aria-label="Bölümler">
       <a href="#start">Start</a>
       <a href="#about">About</a>
+      <a href="#race">Yarış</a>
       <a href="#projects">Projects</a>
       <a href="#finish">Finish</a>
     </nav>
@@ -45,13 +46,14 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Start · KM 0</p>
         <h1 id="hero-title" class="split" aria-label="Benimle koş.">Benimle koş.</h1>
-        <p class="promise">Hızlı gidersen kısa anlatırım. <em>Yavaşlarsan daha fazlasını.</em></p>
+        <p class="promise">Gerçek bir yarı maratonumda yanımda ol. Hızlanırsan beni yakalarsın ama az görürsün. <em>Yavaşlarsan geride kalırsın ama sana daha fazlasını anlatırım.</em></p>
         <p id="returning" class="returning" hidden></p>
 
         <ol class="how">
-          <li><span>01</span> <strong>Kaydır.</strong> Kaydırma hızın temponu belirler, koşucu seninle aynı tempoda koşar.</li>
-          <li><span>02</span> <strong>Yavaşla.</strong> Bir bölümde sakin kalırsan o bölümün <em>derin notu</em> açılır.</li>
-          <li><span>03</span> <strong>Ya da seç.</strong> Üstteki Yürü / Jog / Sprint düğmeleriyle temponu kendin belirle.</li>
+          <li><span>01</span> <strong>Kaydır, yarış başlasın.</strong> Bu sayfa 21.1 km. Ne kadar aşağı inersen o kadar yol almış olursun.</li>
+          <li><span>02</span> <strong>Hayalet Nihat yanında koşar.</strong> 11 Ekim 2026'daki gerçek kilometre sürelerimle, 40 kat hızlandırılmış olarak.</li>
+          <li><span>03</span> <strong>Yavaşla.</strong> Bir bölümde sakin kalırsan o bölümün <em>derin notu</em> açılır.</li>
+          <li><span>04</span> <strong>Ya da seç.</strong> Üstteki Yürü / Jog / Sprint düğmeleriyle temponu kendin belirle.</li>
         </ol>
       </div>
 
@@ -64,7 +66,10 @@
           <div class="lane-numbers"><span>1</span><span>2</span><span>3</span><span>4</span></div>
         </div>
         <div class="speed-lines"></div>
-        <div class="runner-wrap">
+        <!-- Hayalet Nihat: aynı koşucu, yarı saydam (script.js kopyalar) -->
+        <div class="runner-wrap ghost-wrap" id="ghost-wrap"><span class="ghost-tag">NİHAT · 11.10.2026</span></div>
+        <div class="runner-wrap you-wrap">
+          <span class="you-tag">SEN</span>
           <svg class="big-runner" id="big-runner" viewBox="0 0 120 170">
             <ellipse class="shadow" cx="58" cy="164" rx="30" ry="5"/>
             <g class="body">
@@ -83,12 +88,12 @@
         </div>
       </div>
 
-      <!-- Spor saati: tempo, mesafe, süre, not -->
-      <dl class="watch" aria-label="Koşu verilerin">
-        <div class="watch-cell watch-pace"><dt>Tempo</dt><dd><span id="w-pace-name">WALK</span></dd></div>
-        <div class="watch-cell"><dt>Pace</dt><dd><span id="w-pace">10:00</span><small>/km</small></dd></div>
-        <div class="watch-cell"><dt>Mesafe</dt><dd><span id="w-dist">0.00</span><small>km</small></dd></div>
-        <div class="watch-cell"><dt>Süre</dt><dd><span id="w-time">0:00</span></dd></div>
+      <!-- Spor saati: yarış saati, sen, hayalet Nihat, fark -->
+      <dl class="watch" aria-label="Yarış verileri">
+        <div class="watch-cell watch-wide"><dt>Yarış saati <span id="w-state">· kaydırınca başlar</span></dt><dd><span id="w-clock">0:00:00</span></dd></div>
+        <div class="watch-cell watch-pace"><dt>Sen · <span id="w-pace-name">WALK</span></dt><dd><span id="w-you">0.0</span><small>km</small></dd></div>
+        <div class="watch-cell watch-ghost"><dt>Nihat · <span id="w-ghost-pace">4:42</span>/km</dt><dd><span id="w-ghost">0.0</span><small>km</small></dd></div>
+        <div class="watch-cell watch-wide"><dt>Fark</dt><dd><span id="w-gap">—</span></dd></div>
       </dl>
     </section>
 
@@ -129,6 +134,37 @@
           <p>Koşuda bir antrenman planı ilk haftadan doğru olmaz. Tempo çok hızlıysa üçüncü kilometrede düşersin, çok yavaşsa bir şey öğrenmezsin. Projelerimde de aynısını yapıyorum: ilk sürümü bilerek kaba bırakıyorum, birine oynatıyorum, nerede takıldığını görüyorum ve tek bir sayıyı değiştiriyorum. Bu sitenin kendisi de öyle: bütün eşikler kodun en üstünde, değiştirilmeyi bekliyor.</p>
         </div>
       </aside>
+    </section>
+
+    <!-- ============ YARIŞ: gerçek Strava verisi ============ -->
+    <section id="race" class="section race" aria-labelledby="race-title">
+      <div class="km-mark" aria-hidden="true">KM</div>
+      <p class="eyebrow reveal">Hayaletin kaynağı · Strava</p>
+      <h2 id="race-title" class="reveal">11 Ekim 2026 · Yarı maraton</h2>
+      <p class="section-intro reveal">Yanında koşan hayalet bu koşu. Aşağıdaki 21 çubuk benim gerçek kilometre sürelerim. Çubuk ne kadar uzunsa o kilometre o kadar hızlı. Parlayan çubuk, hayalet Nihat'ın şu an koştuğu kilometre.</p>
+
+      <dl class="race-stats reveal">
+        <div><dt>Mesafe</dt><dd>21.12 km</dd></div>
+        <div><dt>Süre</dt><dd>1:47:14</dd></div>
+        <div><dt>Ort. pace</dt><dd>5:05 /km</dd></div>
+        <div><dt>En hızlı km</dt><dd>4:29 <small>(17. km)</small></dd></div>
+        <div><dt>En yavaş km</dt><dd>5:40 <small>(14. km)</small></dd></div>
+      </dl>
+
+      <!-- Split grafiği: script.js DESIGN.RACE.splits'ten üretir. Her çubukta km ve süre yazar (renk tek başına anlam taşımaz). -->
+      <ol class="splits reveal" id="splits" aria-label="Kilometre süreleri"></ol>
+      <p class="splits-legend reveal"><span class="lg lg-now"></span> hayalet Nihat burada &nbsp; <span class="lg lg-you"></span> sen buradasın</p>
+
+      <!-- Bir yılda gelişim: aynı mesafe, üç koşu (Strava) -->
+      <div class="progress-box reveal">
+        <h3 class="result-title">Bir yılda 34 dakika</h3>
+        <ul class="progress" aria-label="Yarı maraton süreleri">
+          <li style="--w:100%"><span class="p-date">13 Eyl 2025</span><span class="p-bar"></span><span class="p-time">2:21:41</span></li>
+          <li style="--w:82%"><span class="p-date">13 Eyl 2026</span><span class="p-bar"></span><span class="p-time">1:56:17</span></li>
+          <li style="--w:75.7%" class="best"><span class="p-date">11 Eki 2026</span><span class="p-bar"></span><span class="p-time">1:47:14</span></li>
+        </ul>
+        <p class="next-goal">Sıradaki hedef: <strong>Belgrad Yarı Maratonu</strong></p>
+      </div>
     </section>
 
     <!-- ============ 4 · PORTFOLIO = KM 2 ============ -->
@@ -253,12 +289,12 @@
       <div class="finish-grid">
         <!-- Yarış sonucu kartı: bu ziyaretin özeti -->
         <section class="result reveal" aria-labelledby="result-title">
-          <h3 id="result-title" class="result-title">Bugünkü koşumuz</h3>
+          <h3 id="result-title" class="result-title">Yarış sonucu</h3>
           <dl class="result-stats">
-            <div><dt>Süre</dt><dd id="r-time">0:00</dd></div>
-            <div><dt>Mesafe</dt><dd id="r-dist">0.00 km</dd></div>
-            <div><dt>Ort. pace</dt><dd id="r-pace">–</dd></div>
-            <div><dt>Notlar</dt><dd id="r-notes">0/5</dd></div>
+            <div><dt>Senin süren</dt><dd id="r-you">–</dd></div>
+            <div><dt>Nihat (11.10.2026)</dt><dd>1:47:14</dd></div>
+            <div><dt>Fark</dt><dd id="r-gap">–</dd></div>
+            <div><dt>Açılan notlar</dt><dd id="r-notes">0/5</dd></div>
           </dl>
           <p class="split-label">Tempo dağılımı</p>
           <div class="pace-split" aria-hidden="true">
@@ -298,10 +334,12 @@
   <div class="track-bar" aria-label="Tempo göstergesi">
     <div class="track" aria-hidden="true">
       <div class="track-line"></div>
-      <span class="km-tick" style="left:0%">START</span>
-      <span class="km-tick" style="left:33%">KM 1</span>
-      <span class="km-tick" style="left:58%">KM 2</span>
-      <span class="finish-flag">FINISH</span>
+      <span class="finish-flag">21.1 KM</span>
+      <svg class="runner ghost-mini" id="ghost-mini" viewBox="0 0 40 48" width="30" height="36">
+        <circle cx="22" cy="6" r="5"/>
+        <line x1="21" y1="12" x2="18" y2="28"/><line x1="20" y1="16" x2="30" y2="22"/><line x1="20" y1="16" x2="10" y2="20"/>
+        <line x1="18" y1="28" x2="28" y2="44"/><line x1="18" y1="28" x2="8" y2="42"/>
+      </svg>
       <svg class="runner" id="runner" viewBox="0 0 40 48" width="30" height="36">
         <circle cx="22" cy="6" r="5"/>
         <line class="torso" x1="21" y1="12" x2="18" y2="28"/>
@@ -314,7 +352,8 @@
     <div class="hud">
       <span class="pace-chip">Tempo: <strong id="pace-name">WALK</strong></span>
       <span class="pace-meter" aria-hidden="true"><span id="pace-fill"></span></span>
-      <span class="time-label">Birlikte: <strong id="time-together">0:00</strong></span>
+      <span class="time-label">Fark: <strong id="bar-gap">—</strong></span>
+      <span class="time-label together-label">Birlikte: <strong id="time-together">0:00</strong></span>
       <span class="notes-label">Notlar: <strong id="notes-count">0/5</strong></span>
     </div>
     <p id="pace-message" class="pace-message" aria-live="polite">Acele yok, buradayım.</p>

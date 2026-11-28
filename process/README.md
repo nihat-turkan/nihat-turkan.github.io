@@ -58,7 +58,9 @@ Tüm eşikler `script.js` dosyasının en üstündeki `DESIGN` nesnesinde duruyo
 - **Hero:** Düz pist çizgisi yerine perspektifli bir stadyum geldi. Büyük koşucunun diz ve dirsek eklemleri var. Pist çizgileri, hız çizgileri ve sarı kayan şerit ziyaretçinin temposunda akıyor.
 - **Spor saati:** Kaydırma hızı dakika/km'ye çevriliyor. Saatte tempo, pace, mesafe ve süre görünüyor.
 - **Finish:** Finiş şeridi kopuyor ve bu ziyaretin "koşu özeti" çıkıyor: süre, mesafe, ortalama pace, açılan notlar ve tempo dağılımı.
-- **Aynı kalan:** Vaat, iki öncül, derin not kuralı ve `DESIGN` sabitleri.
+- **Hayalet Nihat (en büyük değişiklik):** Koşu sadece görsel tema olarak kalıyordu. Vaadi gerçekten bana ait yapmak için 11 Ekim 2026'daki gerçek yarı maratonumun Strava split'lerini ekledim. Ziyaretçi artık bir hayalet olarak benimle yarışıyor. Fikir lab'daki Ghost Chase (Temporality) oyunundan geliyor.
+- **Yarış bölümü:** 21 km'lik split grafiği ve bir yılda 2:21:41'den 1:47:14'e inen gelişim.
+- **Aynı kalan:** İki öncül, derin not kuralı ve `DESIGN` sabitleri.
 
 ## 6 · Eskiz (kâğıt)
 
