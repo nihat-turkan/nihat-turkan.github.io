@@ -64,4 +64,8 @@ Tüm eşikler `script.js` dosyasının en üstündeki `DESIGN` nesnesinde duruyo
 
 ## 6 · Eskiz (kâğıt)
 
-_Buraya kâğıt eskizinin telefon fotoğrafı gelecek: `04-eskiz.jpg`._
+![Kâğıt eskiz: hero, spor saati ve pistte iki koşucu](04-eskiz.jpg)
+
+Hayalet Nihat fikrinden sonra hero'nun kâğıt eskizi. Üstte menü (Start, About, Race, Projects), solda "Benimle koş" ve vaat cümlesi, sağda spor saati (saat, km, fark). Pistte iki çöp adam var: önde kesik çizgili "Nihat" (hayalet), arkada "Sen". En altta "Kaydırınca yarış başlar" notu.
+
+Eskizden siteye geçerken değişenler: spor saati vaat cümlesinin yanına, sağ üste taşındı. Eskizdeki gibi hayalet bir arka şeritte koşuyor, böylece iki koşucu üst üste binmiyor. Sitede hayalet, aradaki süre farkı kadar önde ya da arkada duruyor. "Kaydırınca yarış başlar" notu, kullanıcı testinden sonra stadyumun ortasında yanıp sönen bir işarete dönüştü.
