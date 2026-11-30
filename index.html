@@ -66,6 +66,8 @@
           <div class="lane-numbers"><span>1</span><span>2</span><span>3</span><span>4</span></div>
         </div>
         <div class="speed-lines"></div>
+        <!-- Kullanıcı testinden sonra eklendi: yarış başlayana kadar ne yapılacağını gösterir -->
+        <div class="start-cue" id="start-cue">Kaydır, yarış başlasın <span>↓</span></div>
         <!-- Hayalet Nihat: aynı koşucu, yarı saydam (script.js kopyalar) -->
         <div class="runner-wrap ghost-wrap" id="ghost-wrap"><span class="ghost-tag">NİHAT · 11.10.2026</span></div>
         <div class="runner-wrap you-wrap">
@@ -111,27 +113,26 @@
       <p class="eyebrow reveal">1. kilometre · About</p>
       <h2 id="about-title" class="reveal">Ben Nihat.</h2>
 
-      <!-- TASLAK: Bu paragrafları kendi cümlelerinle yeniden yaz. Rubrik About'un senin sesin olmasını istiyor. -->
       <div class="about-grid">
         <div class="reveal">
-          <p class="lead">Yeni medya öğrencisiyim ve koşuyorum. Bu dönem yaptığım etkileşimli işlerin neredeyse hepsi bir pistte geçiyor, çünkü tempo, nefes ve yorgunluk benim için en iyi bildiğim geri bildirim döngüsü.</p>
-          <p>Bir sistemi kâğıtta mükemmel planlamak yerine hızlıca bir ilk sürüm yapıp deniyorum. Bozuluyor, neden bozulduğuna bakıyorum, bir sayıyı değiştirip tekrar deniyorum.</p>
+          <p class="lead">Halkla İlişkiler 3. sınıf öğrencisiyim ve Yeni Medya'da yandal yapıyorum. Veriye dayalı dijital pazarlamayla ilgileniyorum.</p>
+          <p>Zamanımın büyük çoğunluğu koşu antrenmanlarıyla geçiyor, yarışlara hazırlanıyorum. Bu dönemki projelerimin çoğunun bir pistte geçmesi ve bu sitede kendi yarış verimi kullanmam bu yüzden.</p>
         </div>
         <dl class="facts reveal">
-          <div><dt>İlgi alanları</dt><dd>Koşu · etkileşimli medya · oyun mekanikleri</dd></div>
-          <div><dt>Üretim yaklaşımı</dt><dd>Dene, yanıl, bir sayıyı değiştir, tekrar dene</dd></div>
-          <div><dt>Sevdiğim girdi</dt><dd>Tempo: hızlı mı, yavaş mı, ne kadar süre?</dd></div>
+          <div><dt>Bölüm</dt><dd>Halkla İlişkiler, 3. sınıf · Yeni Medya yandal</dd></div>
+          <div><dt>İlgi alanları</dt><dd>Veriye dayalı dijital pazarlama · koşu · etkileşimli medya</dd></div>
+          <div><dt>Sıradaki yarış</dt><dd>Belgrad Yarı Maratonu</dd></div>
         </dl>
       </div>
 
       <aside class="deep reveal" data-deep="about" aria-labelledby="deep-about-title">
         <div class="deep-head">
-          <h3 id="deep-about-title" class="deep-title"><span class="split-tag">SPLIT</span> Neden dene-yanıl?</h3>
+          <h3 id="deep-about-title" class="deep-title"><span class="split-tag">SPLIT</span> Antrenman ve proje</h3>
           <span class="deep-state" data-state-label>Yavaşla, açılsın</span>
         </div>
         <div class="deep-meter" aria-hidden="true"><span></span></div>
         <div class="deep-body">
-          <p>Koşuda bir antrenman planı ilk haftadan doğru olmaz. Tempo çok hızlıysa üçüncü kilometrede düşersin, çok yavaşsa bir şey öğrenmezsin. Projelerimde de aynısını yapıyorum: ilk sürümü bilerek kaba bırakıyorum, birine oynatıyorum, nerede takıldığını görüyorum ve tek bir sayıyı değiştiriyorum. Bu sitenin kendisi de öyle: bütün eşikler kodun en üstünde, değiştirilmeyi bekliyor.</p>
+          <p>Antrenmanda da projede de aynı şeyi yapıyorum: dene, sonuca bak, bir şeyi değiştir, tekrar dene. Bir yılda yarı maratonda 2:21'den 1:47'ye böyle indim. Projelerimde de ilk sürümü yapıp deniyorum, sonra bir sayıyı değiştiriyorum.</p>
         </div>
       </aside>
     </section>
@@ -196,8 +197,7 @@
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
             <div class="deep-body">
-              <!-- TASLAK: kendi cümlenle yaz -->
-              <p>İlk sürümde gecikme 3 saniyeydi ve maksimum enerji 200. Oynayınca çubuk o kadar geç kalıyordu ki tahmin etmek imkânsızlaştı. Gecikmeyi 1,5 saniyeye, enerjiyi 100'e indirdim. Böylece çubuğa güvenemiyorsun ama tamamen kör de değilsin.</p>
+              <p>Gecikmeyi önce 3 saniye yaptım, sonra 1,5 saniyeye indirdim. Maksimum enerjiyi de 200'den 100'e düşürdüm. Amaç şu: çubuğa tam güvenemiyorsun, gerçek enerjini tahmin etmen gerekiyor.</p>
             </div>
           </aside>
         </article>
@@ -220,8 +220,7 @@
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
             <div class="deep-body">
-              <!-- TASLAK: kendi cümlenle yaz -->
-              <p>Geri sarma ilk başta denemeyi tamamen siliyordu ve oyuncu aynı hatayı tekrar yapıyordu. Silmek yerine düşülen yeri solan bir iz olarak bıraktım. İz, bir sonraki denemede nerede zıplaman gerektiğini tahmin etmeni değiştiriyor.</p>
+              <p>Takılınca R ile son saniyeleri geri sarıyorsun. Geri sarılan deneme silinmiyor: zıpladığın ve düştüğün yer pistte solan bir iz olarak kalıyor. Bir sonraki denemede nerede zıplayacağını bu izden tahmin ediyorsun.</p>
             </div>
           </aside>
         </article>
@@ -244,8 +243,7 @@
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
             <div class="deep-body">
-              <!-- TASLAK: kendi cümlenle yaz -->
-              <p>Asıl sorun "kaydedildi" ile "yapılabilir" arasındaki farkı göstermekti. Parçaya Sprint koyunca düdük çalıyor ama koşucu yorgunsa Jog'a düşüyor. Bunu anlaşılır yapmak için plan harfinin üstünü çizip yanına "now J" rozeti ekledim.</p>
+              <p>Pisti Sprint, Jog ve Walk ile planlıyorsun ama enerji yetmezse koşucu bir alt tempoya düşüyor. Plan ile gerçekte olanın farkını göstermek için plandaki harfin üstünü çizip yanına "now J" rozeti koydum.</p>
             </div>
           </aside>
         </article>
@@ -268,8 +266,7 @@
             </div>
             <div class="deep-meter" aria-hidden="true"><span></span></div>
             <div class="deep-body">
-              <!-- TASLAK: kendi cümlenle yaz -->
-              <p>Sistem sadece birkaç sayı tutuyor: güven, hakaret izi, kibar söz serisi. Ama oyuncu bunları "küstü", "affetti" diye okuyor. En çok uğraştığım kural ilk ayıp teklifin unutulmaması oldu: kaptan sonraki üründe bile hatırlıyor.</p>
+              <p>Eye Field'ı sahil balıkçısı temasıyla yeniden yaptım. Sistem sadece birkaç sayı tutuyor, örneğin güven ve ilk teklifin ayıp olup olmadığı. Kaptan ilk teklifini hatırlıyor ve sonraki üründe bile ona göre fiyat veriyor.</p>
             </div>
           </aside>
         </article>

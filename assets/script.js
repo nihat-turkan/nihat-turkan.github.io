@@ -43,13 +43,13 @@ const DESIGN = {
   ANNOUNCE_HOLD_MS: 3500,   // yarış mesajı en az bu kadar ekranda kalır
 
   // Hayalet o kilometreye girince söylenenler (gerçek split'lerden)
-  // TASLAK: kendi cümlelerinle değiştir
   GHOST_LINES: {
-    1:  'Hayalet Nihat ilk kilometreyi 4:42 ile açtı. Hızlı başladım.',
+    5:  '5. km: 5:20. Genel olarak iyi hissediyordum.',
     12: '12. km: yokuş başlıyor, 5:24\'e düştüm.',
     14: '14. km yarışın en yavaş kilometresiydi: 5:40.',
-    17: '17. km en hızlı kilometrem oldu: 4:29. Yokuşun öbür tarafı.',
-    20: '20. km: 5:37. Son kilometrelerde bacaklarım bitmişti.',
+    17: '17. km en hızlı kilometrem oldu: 4:29.',
+    18: '17. km\'den sonra yorgunluk başladı, bacaklarım ağırlaştı.',
+    20: '20. km: 5:37. Bacaklar ağır ama finiş yakın.',
   },
 
   // --- Derin notlar ---
@@ -408,6 +408,7 @@ function announce(text) { say(text); sayHoldUntil = performance.now() + DESIGN.A
 // ---------------------------------------------------------------------
 function startRace() {
   state.started = true;
+  $('#start-cue').classList.add('is-gone');
   watch.state.textContent = '· yarış sürüyor';
   announce('Start! Hayalet Nihat 11 Ekim\'deki temposuyla koşmaya başladı.');
   if (ghostStride) ghostStride.play();

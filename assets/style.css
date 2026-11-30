@@ -198,6 +198,20 @@ body[data-pace="sprint"] .speed-lines { opacity: 1; }
 .dust { position: absolute; left: 30%; bottom: 0; width: 1px; height: 1px; }
 .dust i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: rgba(242, 222, 200, .7); }
 
+/* Başlangıç işareti (kullanıcı testinden sonra eklendi) */
+.start-cue {
+  position: absolute; z-index: 4; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  font: 400 clamp(18px, 2.4vw, 28px) var(--display); text-transform: uppercase; letter-spacing: .04em;
+  color: var(--night); background: var(--lime); padding: 10px 20px; border-radius: 999px;
+  box-shadow: 0 0 0 6px rgba(215, 255, 60, .2), 0 10px 30px rgba(0, 0, 0, .5);
+  animation: cue 1.4s ease-in-out infinite;
+  transition: opacity .4s, transform .4s;
+}
+.start-cue span { display: inline-block; animation: cue-arrow 1.4s ease-in-out infinite; }
+.start-cue.is-gone { opacity: 0; transform: translate(-50%, -80%); pointer-events: none; }
+@keyframes cue { 50% { box-shadow: 0 0 0 14px rgba(215, 255, 60, 0), 0 10px 30px rgba(0, 0, 0, .5); } }
+@keyframes cue-arrow { 50% { transform: translateY(4px); } }
+
 /* Sen ve hayalet Nihat */
 .you-tag, .ghost-tag {
   position: absolute; top: -26px; left: 50%; transform: translateX(-50%); white-space: nowrap;

@@ -56,6 +56,6 @@ Site haritası, wireframe'ler ve eskiz [process/](process/) klasöründe.
 
 ## Yapay zekâ notu
 
-<!-- TODO: Kendi deneyiminle doldur. Rubrik, AI'ın ürettiği bir şeyi reddettiğin ya da düzelttiğin somut bir örnek istiyor. -->
-Claude'u (Anthropic) wireframe'leri çizmek, sitenin ilk kod iskeletini kurmak ve README taslağı için kullandım. About bölümü ve derin notlar benim cümlelerim.
-Reddettiğim/düzelttiğim bir örnek: _…_
+Claude'u (Anthropic) şunlar için kullandım: wireframe'leri çizmek, sitenin kodunu yazmak, Strava'daki koşumdan kilometre sürelerini çıkarmak ve README / proje notu taslakları. About bölümündeki bilgiler ve hayaletin km cümlelerindeki hisler (17. km'den sonra bacaklarımın ağırlaşması gibi) benim.
+
+Reddettiğim / düzelttiğim örnek: Claude'un ilk yaptığı tasarım açık renkli, sade bir sayfaydı ve koşuyu sadece küçük bir pist şeridiyle gösteriyordu. Bunu yeterince etkileyici bulmadım ve koşu temasına daha uygun, animasyonlu bir site istedim. Sonra koşunun sadece görsel tema olarak kalmasını da istemedim, kendi gerçek yarışımın kullanılmasını istedim. Hayalet Nihat fikri buradan çıktı.

@@ -1,27 +1,24 @@
 # Project note · Benimle koş
 
-<!-- TASLAK: Bu notu kendi cümlelerinle yeniden yaz. Hedef 270–330 kelime (kaynakça hariç).
-     Okumaları açıp okumadan atıf yapma. "Test" bölümü senin gerçek gözleminle dolmalı. -->
-
 ## Vaat
 
-Sitem ilk ekranda bir söz veriyor: "Benimle koş. Hızlı gidersen kısa anlatırım, yavaşlarsan daha fazlasını." Ziyaretçi bunu kaydırmaya başladığı an keşfediyor: alttaki pistte koşucu onun temposunda koşuyor ve tempo etiketi WALK, JOG ya da SPRINT olarak değişiyor. Koşucu olduğum ve dene-yanıl ile çalıştığım için vaadi tempo üzerine kurdum.
+Sitem ilk ekranda şunu söylüyor: "Benimle koş. Gerçek bir yarı maratonumda yanımda ol." Sayfa 21.1 km'lik bir parkur. Ziyaretçi kaydırmaya başlayınca yarış başlıyor ve yanında hayalet Nihat koşuyor. Hayalet, 11 Ekim 2026'daki yarı maratonumun Strava'dan aldığım gerçek kilometre süreleriyle koşuyor. Hızlanan beni yakalıyor ama az görüyor, yavaşlayan geride kalıyor ama daha fazlasını öğreniyor. Zamanımın çoğunu koşu antrenmanlarıyla geçirdiğim için vaadi kendi yarışım üzerine kurdum.
 
 ## Öncüller ve teori
 
-**Reciprocity** ile **Temporality**'yi birleştirdim. Reciprocity sayfada: site kaydırma hızını okuyor, koşucu ve kısa bir cümleyle cevap veriyor. Temporality, yavaş tempoda geçen sürenin derin notları açmasında ve sitenin geri dönen ziyaretçiyi hatırlamasında. İkisi birbirine bağlı: sprint atan ziyaretçinin sayacı duruyor, yani cevap zamana bağlı.
+**Reciprocity** ve **Temporality**'yi birleştirdim. Reciprocity: site kaydırma hızını tempo olarak okuyor, ziyaretçi hayaleti geçince ya da geride kalınca cevap veriyor. Temporality: gerçek bir yarışın zamanı 40 kat hızlanıp sitenin zamanına dönüşüyor, yavaş geçen süre derin notları açıyor. İkisi birbirine bağlı: hızlanan hayaleti geçiyor ama notları göremiyor. Fikir lab'daki Ghost Chase oyunundan geliyor.
 
-Rafaeli ve Sudweeks (1997) etkileşimi, bir mesajın önceki mesajlara ne kadar bağlı olduğuyla tanımlıyor. Bu yüzden sitenin cevabı sadece şu anki hıza değil, ziyaretçinin o ana kadarki temposuna da bakıyor. Finiş mesajı bunu topluyor. Sınırı: site sadece kaydırmayı görüyor, ziyaretçinin gerçekten okuyup okumadığını bilemiyor.
+Rafaeli ve Sudweeks (1997) etkileşimi, bir cevabın önceki mesajlara ne kadar bağlı olduğuyla açıklıyor. Bu yüzden site sadece anlık hıza değil, ziyaretçinin o ana kadarki yarışına da bakıyor. Finiş mesajı bunu topluyor. Sınırı: site sadece kaydırmayı görüyor, gerçekten okunup okunmadığını bilemiyor.
 
-Hallnäs ve Redström (2001) yavaş teknolojiyi, düşünmeye zaman bırakan tasarım olarak tarif ediyor. Derin notların yavaşlayınca açılması bu fikirden geliyor. Sınırı: acelesi olan ziyaretçiyi cezalandırmamak için "Tüm notları aç" düğmesi ekledim.
+Hallnäs ve Redström (2001) yavaş teknolojiyi düşünmeye zaman bırakan tasarım olarak tanımlıyor. Derin notların yavaşlayınca açılması buradan geliyor. Acele eden ziyaretçiyi cezalandırmamak için "Tüm notları aç" düğmesi ekledim.
 
 ## Kütüphane ve kararlar
 
-Interaction Atlas'ın animasyon kümesinden GSAP'ı seçtim. Koşucunun adım döngüsünü tek bir zaman çizelgesine koyup `timeScale` ile tempoya göre hızlandırabiliyorum. p5.js'i karşılaştırdım ama bütün sahneyi canvas'ta çizmem gerekecekti. Savunacağım karar: bütün eşikler `DESIGN` nesnesinde, böylece "tepkiyi yavaşlat" tek sayı demek.
+Interaction Atlas'ın animasyon kümesinden GSAP'ı seçtim. İki koşucunun eklemli adımlarını tek zaman çizelgesinde tutup tempoya göre hızlandırabiliyorum. Bölümlerin kaydırınca belirmesini de aynı kütüphanenin ScrollTrigger eklentisiyle yaptım. p5.js'i düşündüm ama bütün sahneyi canvas'ta çizmem gerekecekti. Savunacağım karar: bütün sayılar `DESIGN` nesnesinde, böylece hayaleti yavaşlatmak tek bir sayı.
 
 ## Testten öğrendiklerim
 
-_TODO: Siteyi hiç görmemiş birine açıklama yapmadan kullandır. Ne yaptığını izle, seni şaşırtan bir şeyi ve buna göre neyi değiştirdiğini 2-3 cümleyle yaz._
+Siteyi bir arkadaşıma açıklama yapmadan kullandırdım. İlk başta garip buldu ve "saçma" dedi, ilk ekranda ne yapacağını hemen anlamadı. Kaydırıp hayaletle yarışmaya başlayınca oyunun mantığını ve neden böyle bir şey yaptığımı anladı. Bu yüzden stadyumun ortasına, yarış başlayana kadar yanıp sönen bir "Kaydır, yarış başlasın" işareti ekledim. Böylece ziyaretçi ilk saniyede ne yapacağını görüyor.
 
 ---
 
