@@ -36,7 +36,7 @@ const DESIGN = {
              324, 308, 340, 331, 306, 269, 282, 293, 337, 319, 33],
     total: 6434,
   },
-  TIME_SCALE: 20,           // sitede 1 saniye = yarışta 40 saniye
+  TIME_SCALE: 10,           // sitede 1 saniye = yarışta 40 saniye
   START_SCROLL_PX: 8,       // yarış ilk bu kadar kaydırınca başlar
   SHORTCUT_KM: 3,           // bir karede bundan fazla ilerlersen kestirme sayılır
   GHOST_PX_PER_SEC: 1.2,    // stadyumda 1 sn fark = kaç piksel aralık
