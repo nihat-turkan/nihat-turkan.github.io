@@ -53,6 +53,8 @@ Site haritası, wireframe'ler ve eskiz [process/](process/) klasöründe.
 - [GSAP](https://gsap.com) (GreenSock, standart lisans)
 - Yazı tipleri: Fraunces, DM Sans, IBM Plex Mono (SIL Open Font License, `assets/fonts/`) ve Anton (SIL OFL, Google Fonts)
 - Pazarlık Tezgâhı, lab'ın Eye Field kaynak paketinden uyarlandı. Diğer projeler NMED 3203 lab deneylerinden yola çıktı.
+- Hayalet Nihat fikri, NMED 3203 lab'ındaki Ghost Chase (04 · Temporality) oyunundan esinlendi. Kodu kullanılmadı, fikir yeniden yorumlandı.
+- Yarış verisi: kendi Strava hesabım, 11 Ekim 2026 koşusu (sadece kilometre süreleri, konum bilgisi yok).
 
 ## Yapay zekâ notu
 
