@@ -1,48 +1,91 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Key Orchestra · Interaction Island</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"></head>
-<body class="day" data-experiment="01">
-<canvas id="fx" aria-label="Key Orchestra"></canvas>
-<section id="loadStatus" class="card load-status" role="status"><strong id="loadTitle">Preparing Key Orchestra…</strong><p id="loadMessage">Loading the local character and rendering files.</p></section>
-<button type="button" class="btn standalone-mode" id="standaloneMode">NIGHT</button>
-<footer class="bottom-dock"><p class="caption serif" id="gameCaption"></p><details><summary>CONTROLS</summary><div class="controls-popover"><p id="gHint"></p></div></details></footer>
-  <div id="tags" class="game-only"></div>
-  <div class="game-toolbar game-only" id="gameToolbar">
-  <header class="card bar game-only">
-    <button class="btn" id="gameBack" type="button">RETURN TO ISLAND</button>
-    <div><h1 id="gTitle"></h1><small id="gSub"></small></div>
-  </header>
-  <div class="pills tabs game-only" role="group" aria-label="View">
-    <button type="button" data-tab="play" aria-pressed="true">PLAY</button>
-    <button type="button" data-tab="code" aria-pressed="false">CODE</button>
-    <button type="button" data-tab="notes" aria-pressed="false">NOTES</button>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency · Vowel &amp; Consonant Orchestra</title>
+  <style>
+:root { --bg:#f6f4ef; --surface:#fff; --ink:#1a1d21; --muted:#5a6270; --line:#dcd8ce; --accent:#1d5b79; --accent-soft:#e6f0f5; --warm:#c75b39; --radius:12px; --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:var(--font); line-height:1.5; }
+a { color:var(--accent); }
+.wrap { max-width:960px; margin:0 auto; padding:24px 18px 48px; }
+header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:20px; }
+.eyebrow { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0; }
+h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:4px 0 6px; letter-spacing:-0.02em; }
+h2 { font-size:1.1rem; margin:0 0 8px; }
+.lead { color:var(--muted); margin:0 0 18px; max-width:68ch; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+button,select { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+.note { font-size:0.92rem; color:var(--muted); }
+.diagram { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfaf7; }
+footer.foot { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); font-size:0.88rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+.keys { display:grid; grid-template-columns:repeat(auto-fit,minmax(54px,1fr)); gap:8px; margin-top:12px; }
+.key { padding:16px 8px; text-align:center; font-weight:700; border-radius:10px; border:1px solid var(--line); background:#fbfaf7; user-select:none; transition:transform .08s,background .12s; }
+.key.vowel { border-color:#9ec0d1; background:#eef6fa; }
+.key.consonant { border-color:#e4bfb2; background:#fbf0ec; }
+.key.lit { transform:translateY(2px) scale(0.97); background:var(--accent); color:#fff; border-color:var(--accent); }
+.log { font-family:var(--mono); font-size:0.88rem; background:#14171a; color:#e8edf2; padding:12px; border-radius:8px; min-height:54px; margin-top:12px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div><p class="eyebrow">NMED 3203 · Premise 01 · Agency</p><h1>Vowel &amp; Consonant Orchestra</h1></div>
+      <a href="../in-class-assignments/">← All in-class cards</a>
+    </header>
+    <p class="lead">A mapping variation inspired by <strong>Key Orchestra</strong>: vowels play warm sustained chords, consonants play crisp percussive plucks. Switch the mapping rule to change how the same keystroke behaves.</p>
+    <section class="panel" aria-label="Interactive instrument">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <label for="mode"><strong>Mapping rule:</strong></label>
+          <select id="mode">
+            <option value="split">Vowel Pad / Consonant Pluck (Default)</option>
+            <option value="inverted">Inverted Roles (Vowel Pluck / Consonant Pad)</option>
+            <option value="mirror">Mirror Pitch (High ↔ Low)</option>
+          </select>
+        </div>
+        <button id="muteBtn" type="button" aria-pressed="false">Audio: On</button>
+      </div>
+      <p class="note" style="margin:10px 0 0;">Type letters on your keyboard or tap the keys below.</p>
+      <div class="keys" id="keys" role="group" aria-label="Playable letter keys"></div>
+      <div class="log" id="log" aria-live="polite">Ready. Press any shown key (e.g., A, E, K, T).</div>
+    </section>
+    <section class="panel">
+      <h2>Input → Rule → Response Diagram</h2>
+      <svg class="diagram" viewBox="0 0 840 165" role="img" aria-label="Input goes to mapping rule then produces sound and visual response">
+        <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1d5b79"/></marker></defs>
+        <rect x="20" y="34" width="210" height="96" rx="10" fill="#eef6fa" stroke="#1d5b79"/>
+        <text x="125" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d21">INPUT</text>
+        <text x="125" y="88" text-anchor="middle" font-size="12" fill="#445">Keyboard press or button tap</text>
+        <text x="125" y="108" text-anchor="middle" font-size="11" fill="#5a6270">A, E, I, O, U, K, M, S, T, R</text>
+        <line x1="230" y1="82" x2="298" y2="82" stroke="#1d5b79" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="305" y="24" width="230" height="116" rx="10" fill="#fbf0ec" stroke="#c75b39"/>
+        <text x="420" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d21">RULE (DESIGN.modes)</text>
+        <text x="420" y="78" text-anchor="middle" font-size="12" fill="#445">Is key a vowel or consonant?</text>
+        <text x="420" y="98" text-anchor="middle" font-size="11" fill="#5a6270">split: vowel=pad, cons=pluck</text>
+        <text x="420" y="116" text-anchor="middle" font-size="11" fill="#5a6270">inverted / mirror alter map</text>
+        <line x1="535" y1="82" x2="603" y2="82" stroke="#1d5b79" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="610" y="34" width="210" height="96" rx="10" fill="#edf7f2" stroke="#1f6f50"/>
+        <text x="715" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d21">RESPONSE</text>
+        <text x="715" y="88" text-anchor="middle" font-size="12" fill="#445">Web Audio tone + key glow</text>
+        <text x="715" y="108" text-anchor="middle" font-size="11" fill="#5a6270">Live readout logs rule path</text>
+      </svg>
+    </section>
+    <footer class="foot"><span>Nihat Türkan (23040001006) · Agency make-up</span><span>Concept credit: Interactive Media Applications lab., Mert Seven, PhD</span></footer>
   </div>
-  <div class="card hud game-only" id="gHud"></div>
-  <div class="pause-tools game-only">
-    <button class="btn" id="pauseGame" type="button" aria-pressed="false">PAUSE</button>
-    <label><input id="autoPause" type="checkbox" checked> Pause while reading</label>
-    <span id="pauseStatus" role="status" aria-live="polite"></span>
-  </div>
-  </div>
-  <section class="card overlay game-only" id="overlay">
-    <small id="ovKick"></small>
-    <h2 id="overlayTitle"></h2>
-    <p class="serif" id="overlayText"></p>
-    <button class="btn go" id="ovCta" type="button"><b aria-hidden="true">▶</b><span id="overlayCta">CLICK TO START</span></button>
-    <div class="choices" id="ovChoices"></div>
-    <p class="err" id="ovErr" hidden></p>
-  </section>
-  <section class="win code" id="codeWin" hidden>
-    <div class="title"><button class="close" type="button" aria-label="Close code">×</button><span id="codeName">script.js</span></div>
-    <pre id="code"></pre>
-    <div class="foot"><span id="codeStatus"></span><button class="run" id="reset" type="button">↺ RESET</button></div>
-  </section>
-  <section class="win notes" id="notesWin" hidden>
-    <div class="title"><button class="close" type="button" aria-label="Close notes">×</button><span id="notesName">README.md</span></div>
-    <div class="body" id="notesBody"></div>
-  </section>
-  <div class="card anat game-only" id="gAnat"></div>
-  <div class="toast" id="toast"></div>
-
-
-<script src="engine.js"></script><script src="shell.js"></script><script src="script.js"></script><script type="module" src="runner.js"></script>
-</body></html>
+  <script>
+const DESIGN={vowels:["A","E","I","O","U"],letters:["A","E","I","O","U","K","M","S","T","R"],scaleHz:[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99,880.00],padDuration:0.75,pluckDuration:0.16,padGain:0.12,pluckGain:0.16};
+let audioCtx=null,muted=false;
+const keysEl=document.getElementById("keys"),modeEl=document.getElementById("mode"),logEl=document.getElementById("log"),muteBtn=document.getElementById("muteBtn");
+function ensureAudio(){if(!audioCtx){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx)audioCtx=new Ctx();}if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();}
+function resolveRule(letter,index){const mode=modeEl.value,isVowel=DESIGN.vowels.includes(letter);let role=isVowel?"pad":"pluck",freq=DESIGN.scaleHz[index];if(mode==="inverted")role=isVowel?"pluck":"pad";if(mode==="mirror")freq=DESIGN.scaleHz[DESIGN.scaleHz.length-1-index];return{mode,isVowel,role,freq};}
+function playTone(rule){if(muted)return;ensureAudio();if(!audioCtx)return;const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=rule.role==="pad"?"sine":"triangle";osc.frequency.setValueAtTime(rule.freq,now);const dur=rule.role==="pad"?DESIGN.padDuration:DESIGN.pluckDuration,vol=rule.role==="pad"?DESIGN.padGain:DESIGN.pluckGain;gain.gain.setValueAtTime(0.001,now);gain.gain.exponentialRampToValueAtTime(vol,now+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+dur+0.02);}
+function trigger(letter){const idx=DESIGN.letters.indexOf(letter);if(idx===-1)return;const rule=resolveRule(letter,idx);playTone(rule);const btn=document.querySelector(`[data-key="${letter}"]`);if(btn){btn.classList.add("lit");setTimeout(()=>btn.classList.remove("lit"),180);}logEl.textContent=`Input: "${letter}" (${rule.isVowel?"vowel":"consonant"}) → Rule: ${rule.mode} → Response: ${rule.role} @ ${Math.round(rule.freq)} Hz`;}
+DESIGN.letters.forEach(letter=>{const b=document.createElement("button");b.type="button";b.className="key "+(DESIGN.vowels.includes(letter)?"vowel":"consonant");b.dataset.key=letter;b.textContent=letter;b.addEventListener("click",()=>trigger(letter));keysEl.appendChild(b);});
+window.addEventListener("keydown",e=>{if(e.repeat||e.target.tagName==="SELECT")return;const k=e.key.toUpperCase();if(DESIGN.letters.includes(k))trigger(k);});
+muteBtn.addEventListener("click",()=>{muted=!muted;muteBtn.textContent=muted?"Audio: Off":"Audio: On";muteBtn.setAttribute("aria-pressed",String(muted));});
+</script>
+</body>
+</html>
