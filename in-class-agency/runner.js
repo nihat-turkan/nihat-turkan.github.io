@@ -20,4 +20,4 @@ try {
   addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.dataset.tab==='play'){e.preventDefault();shell.stop();shell.start(key);}});
   addEventListener('pagehide',()=>shell.stop());
   window.__experiment={shell,scene,cam,place,renderer};
-}catch(error){console.error(error);document.getElementById('loadStatus').hidden=false;document.getElementById('loadTitle').textContent='Experiment could not load';document.getElementById('loadMessage').textContent='Open this folder through a local web server. WebGL is required.';}
+}catch(error){console.error(error);document.getElementById('loadStatus').hidden=false;document.getElementById('loadTitle').textContent='Experiment could not load';document.getElementById('loadMessage').textContent='Error: ' + (error && error.message ? error.message : error);}
