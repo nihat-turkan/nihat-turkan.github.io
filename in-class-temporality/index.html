@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temporality · Echo Memory Ghost Chase</title>
+  <style>
+:root { --bg:#f6f4ef; --surface:#fff; --ink:#1a1d21; --muted:#5a6270; --line:#dcd8ce; --accent:#1d5b79; --accent-soft:#e6f0f5; --radius:12px; --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:var(--font); line-height:1.5; }
+a { color:var(--accent); }
+.wrap { max-width:960px; margin:0 auto; padding:24px 18px 48px; }
+header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:20px; }
+.eyebrow { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0; }
+h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:4px 0 6px; letter-spacing:-0.02em; }
+h2 { font-size:1.1rem; margin:0 0 8px; }
+.lead { color:var(--muted); margin:0 0 18px; max-width:68ch; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+button,select { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+.badge { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); }
+.note { font-size:0.92rem; color:var(--muted); }
+.diagram { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfaf7; }
+footer.foot { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); font-size:0.88rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+canvas#arenaCanvas { width:100%; height:290px; display:block; border-radius:10px; border:1px solid var(--line); background:#14171a; cursor:crosshair; touch-action:none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div><p class="eyebrow">NMED 3203 · Premise 04 · Temporality</p><h1>Echo Memory Ghost Chase</h1></div>
+      <a href="../in-class-assignments/">← All in-class cards</a>
+    </header>
+    <p class="lead">A timing variation inspired by <strong>Ghost Chase</strong> (echoing <em>Late Signal</em>): switch how the ghost reads your stored past—delayed echo, reverse rewind, or smoothed memory.</p>
+    <section class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <div class="row">
+          <label for="tmode"><strong>Past behaviour:</strong></label>
+          <select id="tmode">
+            <option value="delay">1.5s Delayed Echo (Default)</option>
+            <option value="reverse">3.0s Reverse Loop</option>
+            <option value="average">Weighted Memory Average</option>
+          </select>
+        </div>
+        <button id="clearBtn" type="button">Reset History</button>
+      </div>
+      <canvas id="arenaCanvas" width="880" height="290" aria-label="Interactive ghost chase arena"></canvas>
+      <div class="row" style="justify-content:space-between;margin-top:10px;">
+        <p class="note" style="margin:0;">Move with mouse/touch or <strong>Arrow keys / WASD</strong>.</p>
+        <span class="badge" id="histBadge">Stored samples: 0</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Present Action vs. Stored History Diagram</h2>
+      <svg class="diagram" viewBox="0 0 840 160" role="img" aria-label="Present action writes to history buffer and ghost reads from it">
+        <defs><marker id="arrT" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1d5b79"/></marker></defs>
+        <rect x="20" y="34" width="210" height="92" rx="10" fill="#eef6fa" stroke="#1d5b79"/>
+        <text x="125" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d21">PRESENT (t = now)</text>
+        <text x="125" y="88" text-anchor="middle" font-size="12" fill="#445">Teal dot follows input</text>
+        <line x1="230" y1="80" x2="298" y2="80" stroke="#1d5b79" stroke-width="2" marker-end="url(#arrT)"/>
+        <rect x="305" y="28" width="230" height="104" rx="10" fill="#fff7ec" stroke="#c75b39"/>
+        <text x="420" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d21">HISTORY BUFFER</text>
+        <text x="420" y="82" text-anchor="middle" font-size="12" fill="#445">Stores (x, y, t) samples</text>
+        <text x="420" y="102" text-anchor="middle" font-size="11" fill="#5a6270">DESIGN.delayMs (1500 ms)</text>
+        <line x1="535" y1="80" x2="603" y2="80" stroke="#1d5b79" stroke-width="2" marker-end="url(#arrT)"/>
+        <rect x="610" y="34" width="210" height="92" rx="10" fill="#edf7f2" stroke="#1f6f50"/>
+        <text x="715" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d21">GHOST (past read)</text>
+        <text x="715" y="88" text-anchor="middle" font-size="12" fill="#445">Delay · Reverse · Average</text>
+      </svg>
+    </section>
+    <footer class="foot"><span>Nihat Türkan (23040001006) · Temporality make-up</span><span>Concept credit: Interactive Media Applications lab., Mert Seven, PhD</span></footer>
+  </div>
+  <script>
+const DESIGN={delayMs:1500,maxWindowMs:3000,keyStep:6};
+const canvas=document.getElementById("arenaCanvas"),ctx=canvas.getContext("2d"),tmodeEl=document.getElementById("tmode"),histBadge=document.getElementById("histBadge"),clearBtn=document.getElementById("clearBtn");
+let player={x:canvas.width*0.25,y:canvas.height*0.5},history=[];const held=new Set();
+function record(now){history.push({x:player.x,y:player.y,t:now});const c=now-DESIGN.maxWindowMs;while(history.length&&history[0].t<c)history.shift();histBadge.textContent=`Stored samples: ${history.length}`;}
+function sampleGhost(now){if(!history.length)return{x:player.x,y:player.y};const mode=tmodeEl.value;if(mode==="delay"){const target=now-DESIGN.delayMs;let best=history[0];for(const s of history){if(s.t<=target)best=s;else break;}return best;}if(mode==="reverse"){const phase=(now%DESIGN.maxWindowMs)/DESIGN.maxWindowMs,idx=Math.floor((1-phase)*(history.length-1));return history[Math.max(0,Math.min(history.length-1,idx))];}let sx=0,sy=0;for(const s of history){sx+=s.x;sy+=s.y;}return{x:sx/history.length,y:sy/history.length};}
+function updateKeys(){if(held.has("ArrowLeft")||held.has("KeyA"))player.x-=DESIGN.keyStep;if(held.has("ArrowRight")||held.has("KeyD"))player.x+=DESIGN.keyStep;if(held.has("ArrowUp")||held.has("KeyW"))player.y-=DESIGN.keyStep;if(held.has("ArrowDown")||held.has("KeyS"))player.y+=DESIGN.keyStep;player.x=Math.max(18,Math.min(canvas.width-18,player.x));player.y=Math.max(18,Math.min(canvas.height-18,player.y));}
+function loop(now){updateKeys();record(now);const ghost=sampleGhost(now);ctx.clearRect(0,0,canvas.width,canvas.height);if(history.length>1){ctx.beginPath();history.forEach((s,i)=>i?ctx.lineTo(s.x,s.y):ctx.moveTo(s.x,s.y));ctx.strokeStyle="rgba(120,175,200,0.35)";ctx.lineWidth=2;ctx.stroke();}ctx.beginPath();ctx.arc(ghost.x,ghost.y,16,0,Math.PI*2);ctx.strokeStyle="#e07a52";ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.arc(player.x,player.y,11,0,Math.PI*2);ctx.fillStyle="#48b0d6";ctx.fill();requestAnimationFrame(loop);}
+canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();player.x=((e.clientX-r.left)/r.width)*canvas.width;player.y=((e.clientY-r.top)/r.height)*canvas.height;});
+window.addEventListener("keydown",e=>held.add(e.code));window.addEventListener("keyup",e=>held.delete(e.code));clearBtn.addEventListener("click",()=>{history=[];});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
