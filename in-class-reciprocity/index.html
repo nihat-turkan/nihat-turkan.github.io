@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reciprocity · Shy Canopy Eye Field</title>
+  <style>
+:root { --bg:#f6f4ef; --surface:#fff; --ink:#1a1d21; --muted:#5a6270; --line:#dcd8ce; --accent:#1d5b79; --accent-soft:#e6f0f5; --warm:#c75b39; --radius:12px; --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:var(--font); line-height:1.5; }
+a { color:var(--accent); }
+.wrap { max-width:960px; margin:0 auto; padding:24px 18px 48px; }
+header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:20px; }
+.eyebrow { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0; }
+h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:4px 0 6px; letter-spacing:-0.02em; }
+h2 { font-size:1.1rem; margin:0 0 8px; }
+.lead { color:var(--muted); margin:0 0 18px; max-width:68ch; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+.badge { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); }
+.mono { font-family:var(--mono); font-size:0.9em; }
+.note { font-size:0.92rem; color:var(--muted); }
+footer.foot { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); font-size:0.88rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+.forest { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:14px 0; }
+@media (max-width:600px){ .forest { grid-template-columns:repeat(3,1fr); } }
+.eye-card { aspect-ratio:1; border-radius:50%; background:#1d2a24; border:2px solid #2e4339; display:flex; align-items:center; justify-content:center; transition:background .3s,border-color .3s; }
+.sclera { width:64%; height:42%; background:#f4f1e8; border-radius:50%; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; transition:height .22s ease,background .25s; }
+.pupil { width:34%; height:66%; background:#1a1d21; border-radius:50%; transition:transform .08s linear; }
+.eye-card.hush { background:#26362c; border-color:#6b8e78; }
+.eye-card.hush .sclera { height:7%; background:#9db8a6; }
+.eye-card.wake { border-color:var(--warm); }
+.eye-card.wake .sclera { background:#fff3e6; }
+.state-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.state-box { background:#fbfaf7; border:1px solid var(--line); border-radius:8px; padding:12px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div><p class="eyebrow">NMED 3203 · Premise 02 · Reciprocity</p><h1>Shy Canopy Eye Field</h1></div>
+      <a href="../in-class-assignments/">← All in-class cards</a>
+    </header>
+    <p class="lead">A response-state variation inspired by <strong>Eye Field</strong>: the forest can flinch into a <strong>Shy Hush</strong> state when approached too fast, then slowly wake up if you stay calm.</p>
+    <section class="panel">
+      <div class="row" style="justify-content:space-between;">
+        <div><strong>Forest state:</strong> <span class="badge" id="stateLabel">CURIOUS</span></div>
+        <div class="row"><button id="startleBtn" type="button">Startle Forest (Space)</button><button id="calmBtn" type="button">Stay Calm (C)</button></div>
+      </div>
+      <div class="forest" id="forest" aria-label="Interactive canopy eyes"></div>
+      <p class="note" id="feedbackLine">Move your pointer across the canopy (or use Space &amp; C keys). Fast movement triggers <strong>Shy Hush</strong>.</p>
+    </section>
+    <section class="panel">
+      <h2>New Response State Definition</h2>
+      <div class="state-grid">
+        <div class="state-box"><strong>Entry Rule</strong><p class="note" style="margin:6px 0 0;">Pointer speed exceeds <span class="mono">DESIGN.startleSpeed</span> (1.6 px/ms) or press <span class="mono">Space</span>.</p></div>
+        <div class="state-box"><strong>Visible Behaviour</strong><p class="note" style="margin:6px 0 0;">Eyes close in a staggered ripple and shift to moss green for <span class="mono">DESIGN.hushMs</span> (2400 ms).</p></div>
+        <div class="state-box"><strong>Possible Next Turn</strong><p class="note" style="margin:6px 0 0;">Staying calm wakes the eyes into a warm <strong>Synchronized Wake</strong> state.</p></div>
+      </div>
+    </section>
+    <footer class="foot"><span>Nihat Türkan (23040001006) · Reciprocity make-up</span><span>Concept credit: Interactive Media Applications lab., Mert Seven, PhD</span></footer>
+  </div>
+  <script>
+const DESIGN={eyeCount:15,startleSpeed:1.6,hushMs:2400,wakeMs:1800,maxPupilShift:12};
+const forestEl=document.getElementById("forest"),stateLabel=document.getElementById("stateLabel"),feedbackLine=document.getElementById("feedbackLine"),startleBtn=document.getElementById("startleBtn"),calmBtn=document.getElementById("calmBtn");
+const eyes=[];let state="CURIOUS",lastPos=null,recoverTimer=null;
+for(let i=0;i<DESIGN.eyeCount;i++){const card=document.createElement("div");card.className="eye-card";card.innerHTML=`<div class="sclera"><div class="pupil"></div></div>`;forestEl.appendChild(card);eyes.push({card,pupil:card.querySelector(".pupil")});}
+function setState(next,message){state=next;stateLabel.textContent=next;feedbackLine.textContent=message;clearTimeout(recoverTimer);eyes.forEach((e,idx)=>setTimeout(()=>{e.card.classList.toggle("hush",next==="SHY HUSH");e.card.classList.toggle("wake",next==="SYNCHRONIZED WAKE");},idx*28));if(next==="SHY HUSH")recoverTimer=setTimeout(()=>setState("SYNCHRONIZED WAKE","You stayed still—the canopy is peeking back out in sync."),DESIGN.hushMs);else if(next==="SYNCHRONIZED WAKE")recoverTimer=setTimeout(()=>setState("CURIOUS","Eyes are tracking gently again."),DESIGN.wakeMs);}
+function aimEyes(x,y){if(state==="SHY HUSH")return;eyes.forEach(({card,pupil})=>{const r=card.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(DESIGN.maxPupilShift,Math.hypot(dx,dy)/18);pupil.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`;});}
+document.addEventListener("pointermove",e=>{const now=performance.now();if(lastPos){const dt=Math.max(1,now-lastPos.t),speed=Math.hypot(e.clientX-lastPos.x,e.clientY-lastPos.y)/dt;if(speed>DESIGN.startleSpeed&&state!=="SHY HUSH")setState("SHY HUSH","Too sudden! The canopy entered Shy Hush.");}lastPos={x:e.clientX,y:e.clientY,t:now};aimEyes(e.clientX,e.clientY);});
+startleBtn.addEventListener("click",()=>setState("SHY HUSH","Startled by button/Space. Eyes closed for 2.4s."));
+calmBtn.addEventListener("click",()=>{setState("SYNCHRONIZED WAKE","Calm signal sent.");aimEyes(window.innerWidth/2,window.innerHeight/2);});
+window.addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();startleBtn.click();}if(e.key.toLowerCase()==="c")calmBtn.click();});
+</script>
+</body>
+</html>
