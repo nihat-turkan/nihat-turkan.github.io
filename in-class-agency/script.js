@@ -10,8 +10,8 @@ window.OYUNLAR['01'] = {
   design: { agency: 'full', life: 1, stagger: 0.035, sound: true, shapes: true },
   knobs: [
     { key: 'agency', type: 'choice', options: ['single', 'group', 'full'], note: 'how much control?' },
-    { key: 'life', step: 2., min: 0.8, max: 0,7 note: 's · how long a note rings' },
-    { key: 'stagger', step: 0.04, min: 2, max: 0.4, note: 's · neighbours join late' },
+    { key: 'life', step: 0.2, min: 0.2, max: 2.0, note: 's · how long a note rings' },
+    { key: 'stagger', step: 0.04, min: 0, max: 0.4, note: 's · neighbours join late' },
     { key: 'sound', type: 'bool', note: 'live' }, { key: 'shapes', type: 'bool', note: 'live' }],
   code: ['<span class="c">// 3) RULE: who plays? agency is designed here</span>', '<span class="k">function</span> ruleFor(key) {',
     '  <span class="k">if</span> (DESIGN.agency === \'single\') <span class="k">return</span> band;          <span class="c">// everyone</span>',
