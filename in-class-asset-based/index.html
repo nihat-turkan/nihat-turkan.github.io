@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Based · Signal Beacon Island</title>
+  <style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1a1d21;
+  --muted: #5a6270;
+  --line: #dcd8ce;
+  --accent: #1d5b79;
+  --accent-soft: #e6f0f5;
+  --warm: #c75b39;
+  --ok: #1f6f50;
+  --radius: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
+a { color: var(--accent); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 48px; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0; }
+h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 4px 0 6px; letter-spacing: -0.02em; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.lead { color: var(--muted); margin: 0 0 18px; max-width: 68ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button, select { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+button.active, button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.mono { font-family: var(--mono); font-size: 0.9em; }
+.note { font-size: 0.92rem; color: var(--muted); }
+footer.foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+.island-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+svg#island { width: 100%; height: auto; display: block; transition: background .4s; }
+.sky-text { font-size: 13px; fill: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow">NMED 3203 · Asset Based · Temporality × Feedback</p>
+        <h1>Signal Beacon Island</h1>
+      </div>
+      <a href="../in-class-assignments/">← All in-class cards</a>
+    </header>
+    <p class="lead"><strong>One-line design decision:</strong> Turning the island's beacon and characters into a tiny delayed-signal network shows how <em>time</em> and <em>feedback</em> reshape a calm shared place.</p>
+    <section class="panel">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <div class="row">
+          <label for="hourSlider"><strong>Time of day:</strong></label>
+          <input id="hourSlider" type="range" min="0" max="23" value="18">
+          <span class="mono" id="hourLabel">18:00 (Dusk)</span>
+        </div>
+        <button id="pulseBtn" class="primary" type="button">Send Beacon Signal (B)</button>
+      </div>
+      <div class="island-stage">
+        <svg id="island" viewBox="0 0 840 380" role="img" aria-label="Interactive Signal Beacon Island scene">
+          <rect id="sky" x="0" y="0" width="840" height="380" fill="#2c4a6b"/>
+          <circle id="sunMoon" cx="690" cy="86" r="34" fill="#f7c97e"/>
+          <path d="M0,260 Q210,242 420,262 T840,256 L840,380 L0,380 Z" fill="#1b5d7a"/>
+          <circle id="ripple" cx="420" cy="240" r="10" fill="none" stroke="#ffd28a" stroke-width="3" opacity="0"/>
+          <ellipse cx="420" cy="252" rx="230" ry="62" fill="#4f7d5b"/>
+          <ellipse cx="420" cy="246" rx="205" ry="48" fill="#6d9c6e"/>
+          <polygon points="402,226 438,226 430,136 410,136" fill="#ebe7dc" stroke="#2c3e4c" stroke-width="2"/>
+          <rect x="406" y="122" width="28" height="16" rx="3" fill="#c75b39"/>
+          <circle id="beaconLight" cx="420" cy="130" r="10" fill="#ffe194"/>
+          <g transform="translate(285,205)"><rect x="-5" y="12" width="10" height="26" fill="#5e432c"/><circle cx="0" cy="4" r="24" fill="#2f6647"/></g>
+          <g transform="translate(555,200)"><rect x="-5" y="12" width="10" height="28" fill="#5e432c"/><circle cx="0" cy="2" r="26" fill="#2b593e"/></g>
+          <g id="charA" transform="translate(345,228)" style="cursor:pointer;"><circle cx="0" cy="-22" r="10" fill="#f3d5c1"/><rect x="-9" y="-12" width="18" height="24" rx="6" fill="#c75b39"/></g>
+          <g id="charB" transform="translate(495,228)" style="cursor:pointer;"><circle cx="0" cy="-22" r="10" fill="#e8c3a5"/><rect x="-9" y="-12" width="18" height="24" rx="6" fill="#1d5b79"/></g>
+          <text id="statusText" x="24" y="34" class="sky-text">Click a character or press B to trigger a delayed island reply.</text>
+        </svg>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Credits &amp; Asset Attribution</h2>
+      <p class="note" style="margin:0;">Assets &amp; island concept credit: <strong>Interactive Media Applications lab., Mert Seven, PhD</strong>. Built with clean relative paths and inline SVG so it loads instantaneously on laptop and phone.</p>
+    </section>
+    <footer class="foot">
+      <span>Nihat Türkan (23040001006) · Asset Based make-up</span>
+      <span>Interactive Media Applications lab., Mert Seven, PhD</span>
+    </footer>
+  </div>
+  <script>
+const DESIGN = { replyDelayMs: 900 };
+const hourSlider = document.getElementById("hourSlider");
+const hourLabel = document.getElementById("hourLabel");
+const sky = document.getElementById("sky");
+const sunMoon = document.getElementById("sunMoon");
+const beaconLight = document.getElementById("beaconLight");
+const ripple = document.getElementById("ripple");
+const statusText = document.getElementById("statusText");
+const pulseBtn = document.getElementById("pulseBtn");
+function updateTime() {
+  const h = Number(hourSlider.value);
+  let period = "Night", bg = "#142235", orb = "#dfe8f5";
+  if (h >= 6 && h < 11) { period = "Morning"; bg = "#6ea3c2"; orb = "#ffe296"; }
+  else if (h >= 11 && h < 17) { period = "Day"; bg = "#3d85b8"; orb = "#fff1b8"; }
+  else if (h >= 17 && h < 20) { period = "Dusk"; bg = "#2c4a6b"; orb = "#f7c97e"; }
+  hourLabel.textContent = `${String(h).padStart(2, "0")}:00 (${period})`;
+  sky.setAttribute("fill", bg);
+  sunMoon.setAttribute("fill", orb);
+  sunMoon.setAttribute("cx", 120 + (h / 23) * 600);
+  sunMoon.setAttribute("cy", h >= 6 && h <= 18 ? 72 : 98);
+  beaconLight.setAttribute("opacity", h >= 18 || h <= 6 ? "1" : "0.45");
+}
+function sendPulse(sourceName) {
+  statusText.textContent = `${sourceName} sent a signal — waiting 0.9s for island reply...`;
+  let r = 12;
+  const anim = setInterval(() => {
+    r += 11;
+    ripple.setAttribute("r", r);
+    ripple.setAttribute("opacity", Math.max(0, 1 - r / 240));
+    if (r >= 240) { clearInterval(anim); ripple.setAttribute("opacity", 0); }
+  }, 30);
+  setTimeout(() => {
+    beaconLight.setAttribute("r", 22);
+    statusText.textContent = `Beacon replied to ${sourceName}!`;
+    setTimeout(() => beaconLight.setAttribute("r", 10), 420);
+  }, DESIGN.replyDelayMs);
+}
+hourSlider.addEventListener("input", updateTime);
+pulseBtn.addEventListener("click", () => sendPulse("Beacon button"));
+document.getElementById("charA").addEventListener("click", () => sendPulse("Left Islander"));
+document.getElementById("charB").addEventListener("click", () => sendPulse("Right Islander"));
+window.addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "b") sendPulse("Keyboard (B)"); });
+updateTime();
+</script>
+</body>
+</html>
